@@ -31,14 +31,15 @@ function isActive(path: string): boolean {
             v-for="item in navigationItems"
             :key="item.to"
             :to="item.to"
-            class="rounded-2xl px-4 py-3 text-sm font-medium transition-colors"
+            class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors"
             :class="
               isActive(item.to)
                 ? 'bg-gray-900 text-white'
                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
             "
           >
-            {{ item.label }}
+            <component :is="item.icon" class="h-5 w-5 shrink-0" />
+            <span>{{ item.label }}</span>
           </RouterLink>
         </div>
 
@@ -56,14 +57,15 @@ function isActive(path: string): boolean {
           v-for="item in navigationItems"
           :key="item.to"
           :to="item.to"
-          class="flex min-h-14 items-center justify-center rounded-2xl px-2 text-center text-xs font-medium transition-colors"
+          class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-2 text-center text-[11px] font-medium transition-colors"
           :class="
             isActive(item.to)
               ? 'bg-gray-900 text-white'
               : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
           "
         >
-          {{ item.label }}
+          <component :is="item.icon" class="h-4 w-4 shrink-0" />
+          <span class="leading-none">{{ item.label }}</span>
         </RouterLink>
       </div>
     </div>
