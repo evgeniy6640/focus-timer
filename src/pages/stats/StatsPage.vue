@@ -2,7 +2,8 @@
 import { computed, onMounted, ref } from 'vue'
 import { sessionRepository } from '@/entities/session/api'
 import type { FocusSession } from '@/entities/session/model/types'
-import SessionListItem from '@/entities/session/ui/SessionListItem.vue'
+import TaskStatsListItem from '@/entities/session/ui/TaskStatsListItem.vue'
+import { groupSessionsByTask } from '@/entities/session/lib/groupSessionsByTask'
 import { getStartOfToday, getStartOfWeek } from '@/shared/lib/time/dateRanges'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 
@@ -22,6 +23,8 @@ async function loadSessions() {
     isLoading.value = false
   }
 }
+
+const groupedItems = computed(() => groupSessionsByTask(sessions.value))
 
 const totalTodayMs = computed(() => {
   const startOfToday = getStartOfToday()
@@ -75,15 +78,15 @@ onMounted(() => {
         {{ errorMessage }}
       </p>
 
-      <p v-else-if="sessions.length === 0" class="text-sm text-gray-500">
+      <p v-else-if="groupedItems.length === 0" class="text-sm text-gray-500">
         Пока нет завершённых сессий
       </p>
 
       <div v-else class="space-y-3">
-        <SessionListItem
-          v-for="session in sessions"
-          :key="session.id"
-          :session="session"
+        <TaskStatsListItem
+          v-for="item in groupedItems"
+          :key="item.key"
+          :item="item"
         />
       </div>
     </div>
