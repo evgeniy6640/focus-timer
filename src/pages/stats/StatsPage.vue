@@ -8,6 +8,7 @@ import SessionListItem from '@/entities/session/ui/SessionListItem.vue'
 import TaskStatsListItem from '@/entities/session/ui/TaskStatsListItem.vue'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 import type { StatsPeriod, StatsViewMode } from './model/types'
+import StatsFilters from '@/widgets/stats/ui/StatsFilters.vue'
 
 const sessions = ref<FocusSession[]>([])
 const isLoading = ref(false)
@@ -63,23 +64,12 @@ onMounted(() => {
       <h1 class="text-2xl font-semibold">Статистика</h1>
     </header>
 
-    <div class="grid gap-4 md:grid-cols-2 my-4">
-      <div>
-        <label class="mb-1 block text-sm">Вид</label>
-        <select v-model="viewMode" class="w-full rounded-xl border px-3 py-2">
-          <option value="tasks">По задачам</option>
-          <option value="sessions">По сессиям</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="mb-1 block text-sm">Период</label>
-        <select v-model="period" class="w-full rounded-xl border px-3 py-2">
-          <option value="day">За день</option>
-          <option value="week">За неделю</option>
-        </select>
-      </div>
-    </div>
+    <StatsFilters
+      :view-mode="viewMode"
+      :period="period"
+      @update:view-mode="viewMode = $event"
+      @update:period="period = $event"
+    />
 
     <article class="rounded-2xl border p-4">
       <p class="text-sm text-gray-500">Общее время</p>
