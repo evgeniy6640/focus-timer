@@ -37,12 +37,31 @@ async function handleFinish() {
   await sessionRepository.addCompleted(completed)
 }
 
+async function autoFinishExpiredTimer() {
+  if (!store.isTimerExpired(now.value)) return
+
+  const completed = store.finishSession(now.value)
+  if (!completed) return
+
+  await sessionRepository.addCompleted(completed)
+}
+
 function tick() {
   now.value = Date.now()
 }
 
-onMounted(() => {
-  intervalId = window.setInterval(tick, 250)
+onMounted(async () => {
+  now.value = Date.now()
+  store.hydrate()
+  await autoFinishExpiredTimer()
+
+  intervalId = window.setInterval(async () => {
+    tick()
+
+    if (store.activeSession?.mode === 'timer' && store.isRunning) {
+      await autoFinishExpiredTimer()
+    }
+  }, 250)
 })
 
 onBeforeUnmount(() => {
