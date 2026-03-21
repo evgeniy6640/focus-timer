@@ -6,6 +6,11 @@ const routes = [
     name: 'home',
     component: () => import('../pages/focus/FocusPage.vue'),
   },
+  {
+    path: '/stats',
+    name: 'statistics',
+    component: () => import('../pages/stats/StatsPage.vue'),
+  },
 ]
 
 const router = createRouter({
