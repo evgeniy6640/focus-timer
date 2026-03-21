@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { SessionMode } from '@/entities/session/model/types'
+import { sessionRepository } from '@/entities/session/api'
 import { useActiveSessionStore } from '@/features/focus/start-session/model/useActiveSessionStore'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 import FocusStartCard from '@/widgets/focus/ui/FocusStartCard.vue'
@@ -29,9 +30,11 @@ function handleStart(payload: {
   store.startSession(payload)
 }
 
-function handleFinish() {
+async function handleFinish() {
   const completed = store.finishSession()
-  console.log('Completed session:', completed)
+  if (!completed) return
+
+  await sessionRepository.addCompleted(completed)
 }
 
 function tick() {

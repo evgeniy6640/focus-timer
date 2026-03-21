@@ -25,8 +25,8 @@ export default [
       '@typescript-eslint': tseslint,
     },
     rules: {
-      // для TS-проектов часто отключают no-undef
       'no-undef': 'off',
+      'no-unused-vars': 'off',
     },
   },
   {
