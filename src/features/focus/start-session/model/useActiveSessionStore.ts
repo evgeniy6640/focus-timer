@@ -5,6 +5,11 @@ import type {
   FocusSession,
   SessionMode,
 } from '@/entities/session/model/types'
+import {
+  clearActiveSession,
+  readActiveSession,
+  writeActiveSession,
+} from '@/entities/session/api/activeSessionStorage'
 import { nowEpochMs } from '@/shared/lib/time/nowEpochMs'
 
 function uuid(): string {
@@ -17,6 +22,19 @@ export const useActiveSessionStore = defineStore('active-session', () => {
   const isActive = computed(() => activeSession.value !== null)
   const isPaused = computed(() => activeSession.value?.state === 'paused')
   const isRunning = computed(() => activeSession.value?.state === 'running')
+
+  function persist() {
+    if (activeSession.value) {
+      writeActiveSession(activeSession.value)
+      return
+    }
+
+    clearActiveSession()
+  }
+
+  function hydrate() {
+    activeSession.value = readActiveSession()
+  }
 
   function startSession(params: {
     mode: SessionMode
@@ -50,6 +68,8 @@ export const useActiveSessionStore = defineStore('active-session', () => {
       pausedTotalMs: 0,
       pausedAtEpochMs: undefined,
     }
+
+    persist()
   }
 
   function pauseSession() {
@@ -57,6 +77,8 @@ export const useActiveSessionStore = defineStore('active-session', () => {
 
     activeSession.value.state = 'paused'
     activeSession.value.pausedAtEpochMs = nowEpochMs()
+
+    persist()
   }
 
   function resumeSession() {
@@ -68,10 +90,13 @@ export const useActiveSessionStore = defineStore('active-session', () => {
     activeSession.value.pausedTotalMs += pauseDuration
     activeSession.value.pausedAtEpochMs = undefined
     activeSession.value.state = 'running'
+
+    persist()
   }
 
   function cancelSession() {
     activeSession.value = null
+    persist()
   }
 
   function getElapsedMs(currentNow = nowEpochMs()): number {
@@ -98,10 +123,16 @@ export const useActiveSessionStore = defineStore('active-session', () => {
     return Math.max(0, planned - getElapsedMs(currentNow))
   }
 
-  function finishSession(): FocusSession | null {
+  function isTimerExpired(currentNow = nowEpochMs()): boolean {
+    if (!activeSession.value) return false
+    if (activeSession.value.mode !== 'timer') return false
+
+    return getRemainingMs(currentNow) <= 0
+  }
+
+  function finishSession(endedAt = nowEpochMs()): FocusSession | null {
     if (!activeSession.value) return null
 
-    const endedAt = nowEpochMs()
     const durationMs = getElapsedMs(endedAt)
 
     const completed: FocusSession = {
@@ -117,6 +148,7 @@ export const useActiveSessionStore = defineStore('active-session', () => {
     }
 
     activeSession.value = null
+    persist()
 
     return completed
   }
@@ -126,6 +158,7 @@ export const useActiveSessionStore = defineStore('active-session', () => {
     isActive,
     isPaused,
     isRunning,
+    hydrate,
     startSession,
     pauseSession,
     resumeSession,
@@ -133,5 +166,6 @@ export const useActiveSessionStore = defineStore('active-session', () => {
     finishSession,
     getElapsedMs,
     getRemainingMs,
+    isTimerExpired,
   }
 })
