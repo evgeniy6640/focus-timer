@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { trackRepository } from '@/entities/track/api'
 import type { Track } from '@/entities/track/model/types'
 import TrackListItem from '@/entities/track/ui/TrackListItem.vue'
@@ -25,6 +25,16 @@ async function loadTracks() {
 }
 
 const hasTracks = computed(() => tracks.value.length > 0)
+
+watch(
+  tracks,
+  (value) => {
+    if (value.length > 0) {
+      playerStore.setPlaylist(value)
+    }
+  },
+  { immediate: true },
+)
 
 onMounted(() => {
   loadTracks()
