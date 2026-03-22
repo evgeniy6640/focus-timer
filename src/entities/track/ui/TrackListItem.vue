@@ -14,7 +14,10 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <article class="rounded-2xl border p-4">
+  <article
+    class="rounded-2xl border p-4 transition-colors"
+    :class="isCurrent ? 'border-gray-900 bg-gray-50' : 'border-black/10'"
+  >
     <div class="flex items-center gap-4">
       <img
         v-if="track.coverUrl"
