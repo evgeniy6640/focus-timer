@@ -6,7 +6,12 @@ export const usePlayerStore = defineStore('player', () => {
   const currentTrack = ref<Track | null>(null)
   const isPlaying = ref(false)
   const playlist = ref<Track[]>([])
+  const currentTimeSec = ref(0)
+  const durationSec = ref(0)
+  const volume = ref(1)
+
   const audio = new Audio()
+  audio.volume = volume.value
 
   const currentTrackId = computed(() => currentTrack.value?.id ?? null)
 
@@ -26,7 +31,24 @@ export const usePlayerStore = defineStore('player', () => {
     )
   })
 
+  const progressPercent = computed(() => {
+    if (!durationSec.value || durationSec.value <= 0) return 0
+    return Math.min(100, (currentTimeSec.value / durationSec.value) * 100)
+  })
+
+  audio.addEventListener('loadedmetadata', () => {
+    durationSec.value = Number.isFinite(audio.duration) ? audio.duration : 0
+  })
+
+  audio.addEventListener('timeupdate', () => {
+    currentTimeSec.value = Number.isFinite(audio.currentTime)
+      ? audio.currentTime
+      : 0
+  })
+
   audio.addEventListener('ended', async () => {
+    currentTimeSec.value = durationSec.value
+
     if (hasNext.value) {
       await playNext()
       return
@@ -51,6 +73,8 @@ export const usePlayerStore = defineStore('player', () => {
       if (isNewTrack) {
         audio.pause()
         isPlaying.value = false
+        currentTimeSec.value = 0
+        durationSec.value = track.durationSec
 
         audio.src = track.audioUrl
         currentTrack.value = track
@@ -98,12 +122,28 @@ export const usePlayerStore = defineStore('player', () => {
     await playTrack(previousTrack)
   }
 
+  function seek(nextTimeSec: number) {
+    const safeTime = Math.max(0, Math.min(nextTimeSec, durationSec.value || 0))
+    audio.currentTime = safeTime
+    currentTimeSec.value = safeTime
+  }
+
+  function setVolume(nextVolume: number) {
+    const safeVolume = Math.max(0, Math.min(nextVolume, 1))
+    volume.value = safeVolume
+    audio.volume = safeVolume
+  }
+
   return {
     currentTrack,
     currentTrackId,
     currentTrackIndex,
     isPlaying,
     playlist,
+    currentTimeSec,
+    durationSec,
+    volume,
+    progressPercent,
     hasPrevious,
     hasNext,
     setPlaylist,
@@ -112,5 +152,7 @@ export const usePlayerStore = defineStore('player', () => {
     toggleTrack,
     playNext,
     playPrevious,
+    seek,
+    setVolume,
   }
 })
