@@ -1,1 +1,10 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-grey-1: #1f1f1f;
+  --color-grey-2: #474747;
+  --color-accent: #ff8000;
+
+  --shadow-soft: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  --text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
