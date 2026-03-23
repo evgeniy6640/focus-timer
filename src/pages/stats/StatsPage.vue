@@ -59,7 +59,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="max-w-6xl p-6 m-auto">
+  <section class="m-auto">
     <header>
       <h1 class="text-2xl font-semibold">Статистика</h1>
     </header>
