@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-vue-next'
 import { formatTrackDuration } from '@/shared/lib/time/formatTrackDuration'
 import { formatPlayerTime } from '@/shared/lib/time/formatPlayerTime'
 import { usePlayerStore } from '@/features/music/player/model/usePlayerStore'
 
 const playerStore = usePlayerStore()
+const isVolumeVisible = ref(false)
+const volumeWrapperRef = ref<HTMLElement | null>(null)
 
 async function handleToggle() {
   if (!playerStore.currentTrack) return
@@ -21,15 +24,39 @@ function handleVolumeChange(event: Event) {
   const target = event.target as HTMLInputElement
   playerStore.setVolume(Number(target.value))
 }
+
+function toggleVolume() {
+  isVolumeVisible.value = !isVolumeVisible.value
+}
+
+function handleClickOutside(event: MouseEvent) {
+  const target = event.target as Node | null
+
+  if (!volumeWrapperRef.value || !target) return
+
+  if (!volumeWrapperRef.value.contains(target)) {
+    isVolumeVisible.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <template>
   <div
     v-if="playerStore.currentTrack"
-    class="fixed bottom-32 sm:bottom-35 sm:left-10 sm:right-10 left-5 right-5 z-40 rounded-2xl border border-black/5 bg-white/95 p-3 shadow-sm backdrop-blur lg:left-50 xl:right-50 lg:right-10 md:left-50 max-w-7xl m-auto"
+    class="fixed bottom-30 sm:bottom-32 md:bottom-10 sm:left-10 sm:right-10 left-5 right-5 z-40 shadow-sm backdrop-blur lg:left-50 xl:right-50 lg:right-10 md:left-50 max-w-7xl m-auto rounded-2xl"
   >
     <div class="space-y-3">
-      <div class="flex items-center gap-3">
+      <div
+        class="flex items-center gap-3 pl-4 pr-4 sm:pr-6 py-3 bg-grey-1 rounded-2xl mb-2 shadow-soft"
+      >
         <img
           v-if="playerStore.currentTrack.coverUrl"
           :src="playerStore.currentTrack.coverUrl"
@@ -48,7 +75,7 @@ function handleVolumeChange(event: Event) {
           <p class="truncate text-sm font-semibold">
             {{ playerStore.currentTrack.title }}
           </p>
-          <p class="truncate text-xs text-gray-500">
+          <p class="truncate text-xs text-white">
             {{ playerStore.currentTrack.artist }}
           </p>
           <p class="mt-1 text-xs text-gray-400">
@@ -56,9 +83,9 @@ function handleVolumeChange(event: Event) {
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div ref="volumeWrapperRef" class="flex items-center gap-2">
           <button
-            class="rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50"
+            class="relative rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             :disabled="!playerStore.hasPrevious"
             @click="playerStore.playPrevious()"
           >
@@ -66,7 +93,7 @@ function handleVolumeChange(event: Event) {
           </button>
 
           <button
-            class="rounded-xl bg-gray-900 p-2 text-white"
+            class="rounded-xl bg-white p-2 text-black cursor-pointer"
             @click="handleToggle"
           >
             <Pause v-if="playerStore.isPlaying" class="h-4 w-4" />
@@ -74,16 +101,43 @@ function handleVolumeChange(event: Event) {
           </button>
 
           <button
-            class="rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50"
+            class="rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             :disabled="!playerStore.hasNext"
             @click="playerStore.playNext()"
           >
             <SkipForward class="h-4 w-4" />
           </button>
+
+          <button
+            type="button"
+            class="rounded-xl border p-2 cursor-pointer transition-colors"
+            :class="isVolumeVisible ? 'bg-white shadow-sm' : 'hover:bg-accent'"
+            @click.stop="toggleVolume"
+          >
+            <Volume2
+              class="h-4 w-4"
+              :class="isVolumeVisible ? 'text-black' : 'text-white'"
+            />
+          </button>
+
+          <div
+            v-if="isVolumeVisible"
+            class="absolute -right-13 sm:-right-10.5 -top-22 px-4 py-2 pt-3 pb-2.5 border rounded-full bg-grey-1 -rotate-90 cursor-pointer z-30"
+          >
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              :value="playerStore.volume"
+              @input="handleVolumeChange"
+              @click.stop
+            />
+          </div>
         </div>
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-1 p-1">
         <input
           type="range"
           min="0"
@@ -93,7 +147,9 @@ function handleVolumeChange(event: Event) {
           @input="handleSeek"
         />
 
-        <div class="flex items-center justify-between text-xs text-gray-500">
+        <div
+          class="flex items-center justify-between text-xs text-white px-2 mb-1"
+        >
           <span>{{ formatPlayerTime(playerStore.currentTimeSec) }}</span>
           <span>{{
             formatPlayerTime(
@@ -101,20 +157,6 @@ function handleVolumeChange(event: Event) {
             )
           }}</span>
         </div>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <Volume2 class="h-4 w-4 text-gray-500" />
-
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          :value="playerStore.volume"
-          class="w-full md:max-w-40"
-          @input="handleVolumeChange"
-        />
       </div>
     </div>
   </div>
