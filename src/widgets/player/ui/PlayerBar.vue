@@ -26,7 +26,7 @@ function handleVolumeChange(event: Event) {
 <template>
   <div
     v-if="playerStore.currentTrack"
-    class="fixed bottom-22 left-3 right-3 z-40 rounded-2xl border border-black/5 bg-white/95 p-3 shadow-sm backdrop-blur md:bottom-6 md:left-76 md:right-6"
+    class="fixed bottom-32 sm:bottom-35 sm:left-10 sm:right-10 left-5 right-5 z-40 rounded-2xl border border-black/5 bg-white/95 p-3 shadow-sm backdrop-blur lg:left-50 xl:right-50 lg:right-10 md:left-50 max-w-7xl m-auto"
   >
     <div class="space-y-3">
       <div class="flex items-center gap-3">

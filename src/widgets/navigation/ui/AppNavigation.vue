@@ -39,7 +39,7 @@ function isActive(path: string): boolean {
     </aside>
 
     <div
-      class="fixed bottom-0 left-0 right-0 z-50 border-t border-black/5 bg-grey-1 rounded-full px-6 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur md:hidden my-2 mx-2 shadow-soft"
+      class="fixed bottom-0 left-0 right-0 z-50 border-t border-black/5 bg-grey-1 rounded-full px-6 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur md:hidden sm:my-6 sm:mx-10 my-4 mx-4 shadow-soft"
     >
       <div class="grid grid-cols-4">
         <RouterLink

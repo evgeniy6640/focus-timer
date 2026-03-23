@@ -42,7 +42,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="space-y-6 p-4 md:p-6">
+  <section class="">
     <header class="mb-6">
       <h1 class="text-2xl font-semibold">Музыка</h1>
       <p class="mt-2 text-sm text-gray-500">Подборка треков для концентрации</p>
