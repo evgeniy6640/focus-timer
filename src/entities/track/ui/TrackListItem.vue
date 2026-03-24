@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Track } from '@/entities/track/model/types'
+import { Pause, Play } from 'lucide-vue-next'
 import { formatTrackDuration } from '@/shared/lib/time/formatTrackDuration'
 
 defineProps<{
@@ -15,8 +16,10 @@ const emit = defineEmits<{
 
 <template>
   <article
-    class="rounded-2xl border p-4 transition-colors"
-    :class="isCurrent ? 'border-gray-900 bg-gray-50' : 'border-black/10'"
+    class="rounded-2xl border py-4 pl-5 pr-6 bg-grey-1 shadow-soft transition-colors"
+    :class="
+      isCurrent ? 'border-gray-900 bg-white text-black' : 'border-black/10'
+    "
   >
     <div class="flex items-center gap-4">
       <img
@@ -38,7 +41,7 @@ const emit = defineEmits<{
           {{ track.title }}
         </h3>
 
-        <p class="mt-1 truncate text-sm text-gray-500">
+        <p class="mt-1 truncate text-sm">
           {{ track.artist }}
         </p>
 
@@ -48,10 +51,12 @@ const emit = defineEmits<{
       </div>
 
       <button
-        class="rounded-xl border px-4 py-2 text-sm font-medium"
+        class="rounded-xl border p-3 text-sm font-medium cursor-pointer hover:bg-accent transition-colors"
+        :aria-label="isCurrent && isPlaying ? 'Пауза' : 'Играть'"
         @click="emit('toggle')"
       >
-        {{ isCurrent && isPlaying ? 'Пауза' : 'Играть' }}
+        <Pause v-if="isCurrent && isPlaying" class="h-5 w-5" />
+        <Play v-else class="h-5 w-5" />
       </button>
     </div>
   </article>
