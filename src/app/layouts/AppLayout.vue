@@ -9,7 +9,7 @@ import PlayerBar from '@/widgets/player/ui/PlayerBar.vue'
     <PlayerBar />
 
     <main
-      class="min-h-screen px-5 sm:px-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10 py-10"
+      class="min-h-screen px-5 sm:px-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10 sm:py-10 py-5"
     >
       <div class="mx-auto w-full max-w-7xl">
         <router-view />

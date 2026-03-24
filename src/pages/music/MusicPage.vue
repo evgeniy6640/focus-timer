@@ -42,12 +42,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="">
-    <header class="mb-6">
-      <h1 class="text-2xl font-semibold">Музыка</h1>
-      <p class="mt-2 text-sm text-gray-500">Подборка треков для концентрации</p>
-    </header>
-
+  <section
+    class="min-h-[calc(100vh-80px)] flex flex-col justify-center md:pb-33 pb-62"
+  >
     <p v-if="isLoading" class="text-sm text-gray-500">Загрузка...</p>
 
     <p v-else-if="errorMessage" class="text-sm text-red-500">
