@@ -50,9 +50,9 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="fixed bg-grey-4 rounded-t-2xl z-40 backdrop-blur max-w-325 m-auto bottom-0 left-2.5 right-2.5 sm:left-7 sm:right-7 md:left-47.5 lg:left-47 lg:right-7 xl:right-47 pb-32 md:pb-8 sm:pb-35"
+    class="fixed bg-grey-4 rounded-t-2xl z-40 backdrop-blur max-w-325 m-auto bottom-0 left-2.5 right-2.5 sm:left-7 sm:right-7 md:left-47.5 lg:left-47 lg:right-7 xl:right-47 pb-32 md:pb-0 sm:pb-35"
   >
-    <div v-if="playerStore.currentTrack" class="rounded-2xl">
+    <div v-if="playerStore.currentTrack" class="rounded-2xl md:pb-8">
       <div class="space-y-3 mt-3 px-3 -mb-4">
         <div
           class="flex items-center gap-3 sm:mb-2 pl-4 pr-4 sm:pr-6 py-3 bg-grey-1 rounded-2xl mb-1 shadow-soft"
