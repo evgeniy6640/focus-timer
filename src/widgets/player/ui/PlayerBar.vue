@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
 
           <div ref="volumeWrapperRef" class="flex items-center gap-2">
             <button
-              class="relative rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              class="relative rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer hover:bg-accent"
               :disabled="!playerStore.hasPrevious"
               @click="playerStore.playPrevious()"
             >
@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
             </button>
 
             <button
-              class="rounded-xl bg-white p-2 text-black cursor-pointer"
+              class="rounded-xl bg-white p-2 text-black cursor-pointer hover:bg-accent"
               @click="handleToggle"
             >
               <Pause v-if="playerStore.isPlaying" class="h-4 w-4" />
@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
             </button>
 
             <button
-              class="rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              class="rounded-xl border p-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer hover:bg-accent"
               :disabled="!playerStore.hasNext"
               @click="playerStore.playNext()"
             >

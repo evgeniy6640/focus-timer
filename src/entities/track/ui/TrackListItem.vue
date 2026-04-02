@@ -53,6 +53,7 @@ const emit = defineEmits<{
       <button
         class="rounded-xl border p-3 text-sm font-medium cursor-pointer hover:bg-accent transition-colors"
         :aria-label="isCurrent && isPlaying ? 'Пауза' : 'Играть'"
+        :class="isCurrent ? 'bg-grey-2 text-white' : 'bg-white text-black'"
         @click="emit('toggle')"
       >
         <Pause v-if="isCurrent && isPlaying" class="h-5 w-5" />
