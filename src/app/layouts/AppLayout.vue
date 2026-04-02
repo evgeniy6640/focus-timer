@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import AppNavigation from '@/widgets/navigation/ui/AppNavigation.vue'
 import PlayerBar from '@/widgets/player/ui/PlayerBar.vue'
+import AppModal from '@/shared/ui/modal/ui/AppModal.vue'
 </script>
 
 <template>
   <div class="min-h-screen bg-grey-3 text-white">
     <AppNavigation />
     <PlayerBar />
+    <AppModal />
 
     <main
       class="min-h-screen px-5 sm:px-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10 sm:py-10 py-5"

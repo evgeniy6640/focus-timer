@@ -2,12 +2,14 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { SessionMode } from '@/entities/session/model/types'
 import { sessionRepository } from '@/entities/session/api'
+import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 import { useActiveSessionStore } from '@/features/focus/start-session/model/useActiveSessionStore'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 import FocusStartCard from '@/widgets/focus/ui/FocusStartCard.vue'
 import FocusActivePanel from '@/widgets/focus/ui/FocusActivePanel.vue'
 
 const store = useActiveSessionStore()
+const modalStore = useModalStore()
 
 const now = ref(Date.now())
 let intervalId: number | null = null
@@ -27,7 +29,17 @@ function handleStart(payload: {
   taskTitle: string
   plannedDurationMs?: number
 }) {
-  store.startSession(payload)
+  try {
+    store.startSession(payload)
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'Не удалось запустить сессию'
+
+    modalStore.openErrorModal({
+      title: 'Не удалось запустить сессию',
+      message,
+    })
+  }
 }
 
 async function handleFinish() {
