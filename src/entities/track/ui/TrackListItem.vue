@@ -16,7 +16,7 @@ const emit = defineEmits<{
 
 <template>
   <article
-    class="rounded-2xl border py-4 pl-5 pr-6 bg-grey-1 shadow-soft transition-colors"
+    class="rounded-[28px] border border-white/8 py-4 pl-5 pr-6 bg-grey-1 shadow-soft transition-colors"
     :class="
       isCurrent ? 'border-gray-900 bg-white text-black' : 'border-black/10'
     "
@@ -26,7 +26,7 @@ const emit = defineEmits<{
         v-if="track.coverUrl"
         :src="track.coverUrl"
         :alt="track.title"
-        class="h-16 w-16 rounded-xl object-cover"
+        class="h-16 w-16 rounded-[16px] object-cover"
       />
 
       <div
@@ -45,13 +45,13 @@ const emit = defineEmits<{
           {{ track.artist }}
         </p>
 
-        <p class="mt-1 text-sm text-gray-500">
+        <p class="mt-1 text-sm text-white/60">
           {{ formatTrackDuration(track.durationSec) }}
         </p>
       </div>
 
       <button
-        class="rounded-xl border p-3 text-sm font-medium cursor-pointer hover:bg-accent transition-colors"
+        class="rounded-[14px] border p-3 text-sm font-medium cursor-pointer hover:bg-accent transition-colors"
         :aria-label="isCurrent && isPlaying ? 'Пауза' : 'Играть'"
         :class="isCurrent ? 'bg-grey-2 text-white' : 'bg-white text-black'"
         @click="emit('toggle')"

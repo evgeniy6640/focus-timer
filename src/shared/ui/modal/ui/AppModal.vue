@@ -12,7 +12,7 @@ const modalStore = useModalStore()
       @click="modalStore.closeModal()"
     >
       <div
-        class="rounded-2xl max-w-md bg-grey-3 py-6 px-12 shadow-soft sm:m-0 m-4"
+        class="rounded-[28px] max-w-md bg-grey-3 py-6 px-12 shadow-soft sm:m-0 m-4"
         @click.stop
       >
         <div class="mb-6">
@@ -23,7 +23,7 @@ const modalStore = useModalStore()
 
         <div class="mt-6 flex justify-center">
           <button
-            class="rounded-full bg-white sm:text-2xl text-xl px-8 pt-2 pb-3 text-black cursor-pointer hover:bg-accent shadow-soft"
+            class="rounded-[16px] bg-white sm:text-2xl text-xl px-8 pt-2 pb-3 text-black cursor-pointer hover:bg-accent shadow-soft"
             @click="modalStore.closeModal()"
           >
             Понятно

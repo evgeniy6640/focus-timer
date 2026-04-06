@@ -13,7 +13,7 @@ import AppModal from '@/shared/ui/modal/ui/AppModal.vue'
     <main
       class="min-h-screen px-5 sm:px-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10 sm:py-10 py-5"
     >
-      <div class="mx-auto w-full max-w-7xl">
+      <div class="mx-auto w-full max-w-4xl">
         <router-view />
       </div>
     </main>

@@ -84,7 +84,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="max-w-lg m-auto">
+  <section class="max-w-xl m-auto">
     <FocusStartCard v-if="!store.isActive" @start="handleStart" />
 
     <FocusActivePanel
