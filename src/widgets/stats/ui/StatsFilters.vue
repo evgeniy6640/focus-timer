@@ -19,7 +19,7 @@ const emit = defineEmits<{
       <div class="relative bg-grey-1">
         <select
           :value="viewMode"
-          class="w-full rounded-xl border px-3 py-2 bg-grey-1 appearance-none hover:bg-accent focus:outline-0"
+          class="w-full rounded-[15px] border px-3 py-2 bg-grey-1 appearance-none hover:bg-accent focus:outline-0"
           @change="
             emit(
               'update:viewMode',
@@ -50,7 +50,7 @@ const emit = defineEmits<{
       <div class="relative bg-grey-1">
         <select
           :value="period"
-          class="w-full rounded-xl border px-3 py-2 bg-grey-1 appearance-none hover:bg-accent focus:outline-0"
+          class="w-full rounded-[15px] border px-3 py-2 bg-grey-1 appearance-none hover:bg-accent focus:outline-0"
           @change="
             emit(
               'update:period',

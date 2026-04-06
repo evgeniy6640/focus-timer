@@ -68,7 +68,7 @@ function handleStart() {
     <div class="relative">
       <select
         v-model="mode"
-        class="w-full rounded-full pl-2 pr-8 sm:py-5 py-4 text-center shadow-soft bg-grey-1 appearance-none cursor-pointer transition-colors hover:bg-accent focus:outline-0"
+        class="w-full rounded-[28px] border border-white/8 pl-2 pr-8 sm:py-5 py-4 text-center shadow-soft bg-grey-1 appearance-none cursor-pointer transition-colors hover:bg-accent focus:outline-0"
       >
         <option class="bg-grey-1" value="timer">Таймер</option>
         <option class="bg-grey-1" value="stopwatch">Секундомер</option>
@@ -92,7 +92,7 @@ function handleStart() {
     <input
       v-model="taskTitle"
       type="text"
-      class="w-full rounded-full border px-4 sm:py-5 py-4 text-center shadow-soft focus:outline-0 focus:border-accent bg-grey-1 transition-colors"
+      class="w-full rounded-[28px] border px-4 sm:py-5 py-4 text-center shadow-soft focus:outline-0 focus:border-accent bg-grey-1 transition-colors"
       placeholder="Название задачи"
     />
 
@@ -102,7 +102,7 @@ function handleStart() {
           v-model.number="hours"
           type="number"
           min="0"
-          class="w-full rounded-full border px-3 sm:py-5 py-4 bg-grey-1 text-center no-spinner transition-colors focus:outline-0 focus:border-accent"
+          class="w-full rounded-[28px] border px-3 sm:py-5 py-4 bg-grey-1 text-center no-spinner transition-colors focus:outline-0 focus:border-accent"
         />
         <label class="mt-2 -mb-2 block text-xl">Часы</label>
       </div>
@@ -112,7 +112,7 @@ function handleStart() {
           v-model.number="minutes"
           type="number"
           min="0"
-          class="w-full rounded-full border px-3 sm:py-5 py-4 bg-grey-1 text-center no-spinner transition-colors focus:outline-0 focus:border-accent"
+          class="w-full rounded-[28px] border px-3 sm:py-5 py-4 bg-grey-1 text-center no-spinner transition-colors focus:outline-0 focus:border-accent"
         />
         <label class="mt-2 -mb-2 block text-xl">Минуты</label>
       </div>
@@ -122,14 +122,14 @@ function handleStart() {
           v-model.number="seconds"
           type="number"
           min="0"
-          class="w-full rounded-full border px-3 sm:py-5 py-4 bg-grey-1 text-center no-spinner transition-colors focus:outline-0 focus:border-accent"
+          class="w-full rounded-[28px] border px-3 sm:py-5 py-4 bg-grey-1 text-center no-spinner transition-colors focus:outline-0 focus:border-accent"
         />
         <label class="mt-2 -mb-2 block text-xl">Секунды</label>
       </div>
     </div>
 
     <button
-      class="rounded-full bg-white px-4 sm:py-5 py-4 text-black cursor-pointer hover:bg-accent transition-colors"
+      class="rounded-[28px] bg-white px-4 sm:py-5 py-4 text-black cursor-pointer hover:bg-accent transition-colors"
       @click="handleStart"
     >
       Начать

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Pause, Play } from 'lucide-vue-next'
-
 defineProps<{
   title: string
   displayTime: string

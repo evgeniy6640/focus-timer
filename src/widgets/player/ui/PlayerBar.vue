@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
     <div v-if="playerStore.currentTrack" class="rounded-2xl md:pb-8">
       <div class="space-y-3 mt-3 px-3 -mb-4">
         <div
-          class="flex items-center gap-3 sm:mb-2 pl-4 pr-4 sm:pr-6 py-3 bg-grey-1 rounded-2xl mb-1 shadow-soft"
+          class="flex items-center border border-white/8 gap-3 sm:mb-2 pl-4 pr-4 sm:pr-6 py-3 bg-grey-1 rounded-[20px] mb-1 shadow-soft"
         >
           <img
             v-if="playerStore.currentTrack.coverUrl"

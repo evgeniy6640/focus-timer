@@ -59,8 +59,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="max-w-2xl m-auto">
+  <section class="max-w-3xl m-auto">
     <div class="min-h-[calc(100vh-80px)] flex flex-col justify-center gap-5">
+      <header class="space-y-3 text-center">
+        <h1 class="text-3xl font-bold text-white sm:text-4xl sm:mb-0 -mb-2">
+          Статистика
+        </h1>
+      </header>
       <StatsFilters
         :view-mode="viewMode"
         :period="period"
@@ -68,12 +73,14 @@ onMounted(() => {
         @update:period="period = $event"
       />
 
-      <article class="rounded-2xl border p-4 bg-grey-1">
+      <article
+        class="rounded-[24px] border border-white/8 shadow-soft p-4 bg-grey-1"
+      >
         <p class="text-md text-white font-semibold">Общее время</p>
         <p class="mt-1 text-3xl font-bold tabular-nums">
           {{ formatDuration(totalDurationMs) }}
         </p>
-        <p class="mt-1 text-md text-white">
+        <p class="mt-1 text-md text-white/60">
           {{ summaryLabel }}
         </p>
       </article>

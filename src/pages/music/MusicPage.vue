@@ -45,13 +45,16 @@ onMounted(() => {
   <section
     class="min-h-[calc(100vh-80px)] flex flex-col justify-center md:pb-33 pb-62"
   >
-    <p v-if="isLoading" class="text-sm text-gray-500">Загрузка...</p>
+    <header class="space-y-3 text-center mb-5">
+      <h1 class="text-3xl font-bold text-white sm:text-4xl">Музыка</h1>
+    </header>
+    <p v-if="isLoading" class="text-sm text-white/60">Загрузка...</p>
 
     <p v-else-if="errorMessage" class="text-sm text-red-500">
       {{ errorMessage }}
     </p>
 
-    <p v-else-if="!hasTracks" class="text-sm text-gray-500">
+    <p v-else-if="!hasTracks" class="text-sm text-white/60">
       Пока нет доступных треков
     </p>
 
