@@ -13,28 +13,26 @@ function getModeLabel(mode: TaskStatsItem['mode']): string {
 </script>
 
 <template>
-  <article class="rounded-2xl border p-4">
+  <article class="rounded-2xl border p-4 bg-grey-1">
     <div class="flex items-start justify-between gap-4">
       <div class="min-w-0">
-        <h3 class="truncate text-base font-semibold">
+        <h3 class="truncate text-base font-bold underline underline-offset-3">
           {{ item.taskTitle }}
         </h3>
 
-        <p class="mt-1 text-sm text-gray-500">
+        <p class="mt-1 text-md text-white">
           {{ getModeLabel(item.mode) }}
         </p>
 
-        <p class="mt-1 text-sm text-gray-500">
+        <p class="mt-1 text-md text-white">
           Последняя сессия: {{ formatDateTime(item.lastEndedAt) }}
         </p>
 
-        <p class="mt-1 text-sm text-gray-500">
-          Сессий: {{ item.sessionsCount }}
-        </p>
+        <p class="mt-1 text-md text-white">Сессий: {{ item.sessionsCount }}</p>
       </div>
 
       <div class="shrink-0 text-right">
-        <span class="text-base font-semibold tabular-nums">
+        <span class="text-base font-bold tabular-nums">
           {{ formatDuration(item.totalDurationMs) }}
         </span>
       </div>

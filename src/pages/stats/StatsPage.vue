@@ -59,60 +59,58 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="m-auto">
-    <header>
-      <h1 class="text-2xl font-semibold">Статистика</h1>
-    </header>
+  <section class="max-w-2xl m-auto">
+    <div class="min-h-[calc(100vh-80px)] flex flex-col justify-center gap-5">
+      <StatsFilters
+        :view-mode="viewMode"
+        :period="period"
+        @update:view-mode="viewMode = $event"
+        @update:period="period = $event"
+      />
 
-    <StatsFilters
-      :view-mode="viewMode"
-      :period="period"
-      @update:view-mode="viewMode = $event"
-      @update:period="period = $event"
-    />
+      <article class="rounded-2xl border p-4 bg-grey-1">
+        <p class="text-md text-white font-semibold">Общее время</p>
+        <p class="mt-1 text-3xl font-bold tabular-nums">
+          {{ formatDuration(totalDurationMs) }}
+        </p>
+        <p class="mt-1 text-md text-white">
+          {{ summaryLabel }}
+        </p>
+      </article>
 
-    <article class="rounded-2xl border p-4">
-      <p class="text-sm text-gray-500">Общее время</p>
-      <p class="mt-2 text-3xl font-bold tabular-nums">
-        {{ formatDuration(totalDurationMs) }}
-      </p>
-      <p class="mt-1 text-sm text-gray-500">
-        {{ summaryLabel }}
-      </p>
-    </article>
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold ml-3">{{ listTitle }}</h2>
 
-    <div class="space-y-3">
-      <h2 class="text-xl font-semibold">{{ listTitle }}</h2>
+        <p v-if="isLoading" class="text-md text-white">Загрузка...</p>
 
-      <p v-if="isLoading" class="text-sm text-gray-500">Загрузка...</p>
+        <p v-else-if="errorMessage" class="text-md text-red-500">
+          {{ errorMessage }}
+        </p>
 
-      <p v-else-if="errorMessage" class="text-sm text-red-500">
-        {{ errorMessage }}
-      </p>
+        <p
+          v-else-if="filteredSessions.length === 0"
+          class="text-md text-white ml-3"
+        >
+          Нет данных за выбранный период
+        </p>
 
-      <p
-        v-else-if="filteredSessions.length === 0"
-        class="text-sm text-gray-500"
-      >
-        Нет данных за выбранный период
-      </p>
+        <div v-else class="space-y-5">
+          <template v-if="viewMode === 'tasks'">
+            <TaskStatsListItem
+              v-for="item in groupedItems"
+              :key="item.key"
+              :item="item"
+            />
+          </template>
 
-      <div v-else class="space-y-3">
-        <template v-if="viewMode === 'tasks'">
-          <TaskStatsListItem
-            v-for="item in groupedItems"
-            :key="item.key"
-            :item="item"
-          />
-        </template>
-
-        <template v-else>
-          <SessionListItem
-            v-for="session in filteredSessions"
-            :key="session.id"
-            :session="session"
-          />
-        </template>
+          <template v-else>
+            <SessionListItem
+              v-for="session in filteredSessions"
+              :key="session.id"
+              :session="session"
+            />
+          </template>
+        </div>
       </div>
     </div>
   </section>
