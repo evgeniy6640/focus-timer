@@ -86,7 +86,7 @@ onMounted(() => {
       </article>
 
       <div class="space-y-3">
-        <h2 class="text-xl font-bold ml-3">{{ listTitle }}</h2>
+        <h2 class="text-xl font-bold ml-3 text-center">{{ listTitle }}</h2>
 
         <p v-if="isLoading" class="text-md text-white">Загрузка...</p>
 
@@ -96,7 +96,7 @@ onMounted(() => {
 
         <p
           v-else-if="filteredSessions.length === 0"
-          class="text-md text-white ml-3"
+          class="text-md text-white ml-3 text-center"
         >
           Нет данных за выбранный период
         </p>
