@@ -17,7 +17,7 @@ const emit = defineEmits<{
   <div
     class="min-h-[calc(100vh-80px)] flex flex-col justify-center gap-5 font-consolas text-3xl sm:text-4xl md:pb-0 sm:pb-40 pb-20 text-center"
   >
-    <h1 class="bg-grey-1 rounded-full pt-4 pb-5 px-8">
+    <h1 class="bg-grey-1 rounded-[28px] pt-4 pb-5 px-8">
       <span
         class="sm:text-5xl text-3xl font-semibold underline underline-offset-4 line-clamp-2"
       >
@@ -30,10 +30,10 @@ const emit = defineEmits<{
     </div>
 
     <div
-      class="flex gap-3 bg-grey-1 rounded-full sm:px-6 px-4 py-4 text-2xl justify-between"
+      class="flex gap-3 bg-grey-1 rounded-[28px] sm:px-6 px-4 py-4 text-2xl justify-between"
     >
       <button
-        class="rounded-full bg-grey-2 px-5 sm:px-8 py-2 sm:text-2xl text-sm cursor-pointer hover:bg-accent transition-colors w-full"
+        class="rounded-[21px] bg-grey-2 px-5 sm:px-8 py-2 sm:text-2xl text-sm cursor-pointer hover:bg-accent transition-colors w-full"
         @click="emit('cancel')"
       >
         Отменить
@@ -86,7 +86,7 @@ const emit = defineEmits<{
       </button>
 
       <button
-        class="rounded-full bg-grey-2 px-5 sm:px-8 py-2 sm:text-2xl text-sm text-white cursor-pointer hover:bg-accent transition-colors w-full"
+        class="rounded-[21px] bg-grey-2 px-5 sm:px-8 py-2 sm:text-2xl text-sm text-white cursor-pointer hover:bg-accent transition-colors w-full"
         @click="emit('finish')"
       >
         Завершить
