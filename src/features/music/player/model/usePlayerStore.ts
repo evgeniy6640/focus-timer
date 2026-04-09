@@ -1,8 +1,10 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { Track } from '@/entities/track/model/types'
+import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
 
 export const usePlayerStore = defineStore('player', () => {
+  const playerAutoplayStore = usePlayerAutoplayStore()
   const currentTrack = ref<Track | null>(null)
   const isPlaying = ref(false)
   const playlist = ref<Track[]>([])
@@ -49,7 +51,7 @@ export const usePlayerStore = defineStore('player', () => {
   audio.addEventListener('ended', async () => {
     currentTimeSec.value = durationSec.value
 
-    if (hasNext.value) {
+    if (playerAutoplayStore.isAutoplayEnabled && hasNext.value) {
       await playNext()
       return
     }

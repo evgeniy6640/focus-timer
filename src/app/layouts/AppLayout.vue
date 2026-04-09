@@ -2,12 +2,15 @@
 import AppNavigation from '@/widgets/navigation/ui/AppNavigation.vue'
 import PlayerBar from '@/widgets/player/ui/PlayerBar.vue'
 import AppModal from '@/shared/ui/modal/ui/AppModal.vue'
+import { usePlayerBarVisibilityStore } from '@/features/music/player/model/usePlayerBarVisibilityStore'
+
+const playerBarVisibilityStore = usePlayerBarVisibilityStore()
 </script>
 
 <template>
   <div class="min-h-screen bg-grey-3 text-white">
     <AppNavigation />
-    <PlayerBar />
+    <PlayerBar v-if="playerBarVisibilityStore.isPlayerBarVisible" />
     <AppModal />
 
     <main
