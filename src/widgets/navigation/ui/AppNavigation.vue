@@ -58,7 +58,10 @@ function isActive(path: string): boolean {
           >
             <component :is="item.icon" class="h-5 w-5 shrink-0" />
           </div>
-          <span class="leading-none text-shadow">{{ item.label }}</span>
+          <span
+            class="leading-none text-shadow transition-colors duration-300"
+            >{{ item.label }}</span
+          >
         </RouterLink>
       </div>
     </div>
