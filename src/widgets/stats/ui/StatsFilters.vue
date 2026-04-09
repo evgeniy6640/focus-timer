@@ -16,7 +16,7 @@ const emit = defineEmits<{
   <div class="grid gap-4 md:grid-cols-2">
     <div>
       <label class="mb-2 block text-md ml-3 font-bold">Вид</label>
-      <div class="relative bg-grey-1">
+      <div class="relative bg-grey-1 rounded-[15px]">
         <select
           :value="viewMode"
           class="w-full rounded-[15px] border px-3 py-2 bg-grey-1 appearance-none hover:bg-accent focus:outline-0"
@@ -47,7 +47,7 @@ const emit = defineEmits<{
 
     <div>
       <label class="mb-2 block text-md ml-3 font-bold">Период</label>
-      <div class="relative bg-grey-1">
+      <div class="relative bg-grey-1 rounded-[15px]">
         <select
           :value="period"
           class="w-full rounded-[15px] border px-3 py-2 bg-grey-1 appearance-none hover:bg-accent focus:outline-0"
