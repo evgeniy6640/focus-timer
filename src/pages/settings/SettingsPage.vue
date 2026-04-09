@@ -2,6 +2,7 @@
 import type { Component } from 'vue'
 import { reactive } from 'vue'
 import { AudioLines, MoonStar, PlayCircle } from 'lucide-vue-next'
+import { useAppThemeStore } from '@/app/useAppThemeStore'
 import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
 import { usePlayerBarVisibilityStore } from '@/features/music/player/model/usePlayerBarVisibilityStore'
 
@@ -14,6 +15,7 @@ interface SettingItem {
   options: [string, string]
 }
 
+const appThemeStore = useAppThemeStore()
 const playerAutoplayStore = usePlayerAutoplayStore()
 const playerBarVisibilityStore = usePlayerBarVisibilityStore()
 
@@ -46,6 +48,10 @@ const settingsItems = reactive<SettingItem[]>([
 ])
 
 function getSelectedOption(item: SettingItem): string {
+  if (item.key === 'theme') {
+    return appThemeStore.theme === 'dark' ? item.options[0] : item.options[1]
+  }
+
   if (item.key === 'autoplay') {
     return playerAutoplayStore.isAutoplayEnabled
       ? item.options[0]
@@ -62,6 +68,11 @@ function getSelectedOption(item: SettingItem): string {
 }
 
 function setSelectedOption(item: SettingItem, option: string) {
+  if (item.key === 'theme') {
+    appThemeStore.setTheme(option === item.options[0] ? 'dark' : 'light')
+    return
+  }
+
   if (item.key === 'autoplay') {
     playerAutoplayStore.setAutoplayEnabled(option === item.options[0])
     return
@@ -110,7 +121,7 @@ function setSelectedOption(item: SettingItem, option: string) {
             </div>
 
             <div
-              class="relative grid grid-cols-2 overflow-hidden rounded-2xl border border-white/8 bg-grey-3 p-1 shadow-soft"
+              class="relative grid grid-cols-2 overflow-hidden rounded-2xl border border-white/8 bg-grey-3 p-1 shadow-soft max-w-50 sm:0 m-auto"
             >
               <span
                 class="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-soft transition-transform duration-300 ease-out"
@@ -126,7 +137,7 @@ function setSelectedOption(item: SettingItem, option: string) {
                 v-for="option in item.options"
                 :key="option"
                 type="button"
-                class="relative z-10 min-w-27 rounded-xl px-4 py-3 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+                class="relative z-10 min-w-25 rounded-xl px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
                 :class="
                   option === getSelectedOption(item)
                     ? 'text-black'
