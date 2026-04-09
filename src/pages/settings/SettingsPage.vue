@@ -2,8 +2,11 @@
 import type { Component } from 'vue'
 import { reactive } from 'vue'
 import { AudioLines, MoonStar, PlayCircle } from 'lucide-vue-next'
+import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
+import { usePlayerBarVisibilityStore } from '@/features/music/player/model/usePlayerBarVisibilityStore'
 
 interface SettingItem {
+  key: 'theme' | 'autoplay' | 'playerBar'
   title: string
   description: string
   icon: Component
@@ -11,8 +14,12 @@ interface SettingItem {
   options: [string, string]
 }
 
+const playerAutoplayStore = usePlayerAutoplayStore()
+const playerBarVisibilityStore = usePlayerBarVisibilityStore()
+
 const settingsItems = reactive<SettingItem[]>([
   {
+    key: 'theme',
     title: 'Тема приложения',
     description: 'Переключение между светлым и темным оформлением интерфейса.',
     icon: MoonStar,
@@ -20,14 +27,16 @@ const settingsItems = reactive<SettingItem[]>([
     options: ['Темная', 'Светлая'],
   },
   {
+    key: 'autoplay',
     title: 'Автопроигрывание',
     description:
       'Автоматический запуск следующего трека после завершения текущего.',
     icon: PlayCircle,
-    selectedOption: 'Выкл',
+    selectedOption: 'Вкл',
     options: ['Вкл', 'Выкл'],
   },
   {
+    key: 'playerBar',
     title: 'Аудиоплеер',
     description: 'Отображение и доступность встроенного музыкального плеера.',
     icon: AudioLines,
@@ -35,6 +44,36 @@ const settingsItems = reactive<SettingItem[]>([
     options: ['Вкл', 'Выкл'],
   },
 ])
+
+function getSelectedOption(item: SettingItem): string {
+  if (item.key === 'autoplay') {
+    return playerAutoplayStore.isAutoplayEnabled
+      ? item.options[0]
+      : item.options[1]
+  }
+
+  if (item.key === 'playerBar') {
+    return playerBarVisibilityStore.isPlayerBarVisible
+      ? item.options[0]
+      : item.options[1]
+  }
+
+  return item.selectedOption
+}
+
+function setSelectedOption(item: SettingItem, option: string) {
+  if (item.key === 'autoplay') {
+    playerAutoplayStore.setAutoplayEnabled(option === item.options[0])
+    return
+  }
+
+  if (item.key === 'playerBar') {
+    playerBarVisibilityStore.setPlayerBarVisibility(option === item.options[0])
+    return
+  }
+
+  item.selectedOption = option
+}
 </script>
 
 <template>
@@ -76,7 +115,7 @@ const settingsItems = reactive<SettingItem[]>([
               <span
                 class="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-soft transition-transform duration-300 ease-out"
                 :class="
-                  item.selectedOption === item.options[1]
+                  getSelectedOption(item) === item.options[1]
                     ? 'translate-x-full'
                     : 'translate-x-0'
                 "
@@ -89,12 +128,12 @@ const settingsItems = reactive<SettingItem[]>([
                 type="button"
                 class="relative z-10 min-w-27 rounded-xl px-4 py-3 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
                 :class="
-                  option === item.selectedOption
+                  option === getSelectedOption(item)
                     ? 'text-black'
                     : 'bg-transparent text-white/70'
                 "
-                :aria-pressed="option === item.selectedOption"
-                @click="item.selectedOption = option"
+                :aria-pressed="option === getSelectedOption(item)"
+                @click="setSelectedOption(item, option)"
               >
                 {{ option }}
               </button>
