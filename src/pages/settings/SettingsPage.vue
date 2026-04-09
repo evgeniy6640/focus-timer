@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { reactive } from 'vue'
 import { AudioLines, MoonStar, PlayCircle } from 'lucide-vue-next'
 
 interface SettingItem {
@@ -10,7 +11,7 @@ interface SettingItem {
   options: [string, string]
 }
 
-const settingsItems: SettingItem[] = [
+const settingsItems = reactive<SettingItem[]>([
   {
     title: 'Тема приложения',
     description: 'Переключение между светлым и темным оформлением интерфейса.',
@@ -33,7 +34,7 @@ const settingsItems: SettingItem[] = [
     selectedOption: 'Вкл',
     options: ['Вкл', 'Выкл'],
   },
-]
+])
 </script>
 
 <template>
@@ -70,19 +71,30 @@ const settingsItems: SettingItem[] = [
             </div>
 
             <div
-              class="grid grid-cols-2 rounded-2xl border border-white/8 bg-grey-3 p-1 shadow-soft"
+              class="relative grid grid-cols-2 overflow-hidden rounded-2xl border border-white/8 bg-grey-3 p-1 shadow-soft"
             >
+              <span
+                class="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-soft transition-transform duration-300 ease-out"
+                :class="
+                  item.selectedOption === item.options[1]
+                    ? 'translate-x-full'
+                    : 'translate-x-0'
+                "
+                aria-hidden="true"
+              />
+
               <button
                 v-for="option in item.options"
                 :key="option"
                 type="button"
-                class="min-w-27 rounded-xl px-4 py-3 text-sm font-semibold transition-colors"
+                class="relative z-10 min-w-27 rounded-xl px-4 py-3 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
                 :class="
                   option === item.selectedOption
-                    ? 'bg-white text-black'
+                    ? 'text-black'
                     : 'bg-transparent text-white/70'
                 "
                 :aria-pressed="option === item.selectedOption"
+                @click="item.selectedOption = option"
               >
                 {{ option }}
               </button>
