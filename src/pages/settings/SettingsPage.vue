@@ -89,9 +89,13 @@ function setSelectedOption(item: SettingItem, option: string) {
 
 <template>
   <section class="mx-auto max-w-3xl">
-    <div class="min-h-[calc(100vh-80px)] flex flex-col justify-center gap-6">
+    <div
+      class="min-h-[calc(100vh-80px)] flex flex-col md:justify-center justify-start gap-6"
+    >
       <header class="space-y-3 text-center">
-        <h1 class="text-3xl font-bold text-white sm:text-4xl">Настройки</h1>
+        <h1 class="text-3xl font-bold text-white sm:text-4xl sm:-mt-10 mt-2">
+          Настройки
+        </h1>
       </header>
 
       <div class="space-y-4">
@@ -121,7 +125,7 @@ function setSelectedOption(item: SettingItem, option: string) {
             </div>
 
             <div
-              class="relative grid grid-cols-2 overflow-hidden rounded-2xl border border-white/8 bg-grey-3 p-1 shadow-soft max-w-50 sm:0 m-auto"
+              class="relative grid grid-cols-2 overflow-hidden rounded-2xl border border-white/8 bg-grey-3 p-1 shadow-soft max-w-50 w-100 sm:0 m-auto"
             >
               <span
                 class="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-soft transition-transform duration-300 ease-out"

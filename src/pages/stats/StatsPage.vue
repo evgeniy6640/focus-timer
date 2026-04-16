@@ -60,9 +60,11 @@ onMounted(() => {
 
 <template>
   <section class="max-w-3xl m-auto">
-    <div class="min-h-[calc(100vh-80px)] flex flex-col justify-center gap-5">
+    <div
+      class="min-h-[calc(100vh-80px)] flex flex-col md:justify-center justify-start gap-5"
+    >
       <header class="space-y-3 text-center">
-        <h1 class="text-3xl font-bold text-white sm:text-4xl sm:mb-0 -mb-2">
+        <h1 class="text-3xl font-bold text-white sm:text-4xl sm:-mt-10 mt-2">
           Статистика
         </h1>
       </header>
@@ -74,7 +76,7 @@ onMounted(() => {
       />
 
       <article
-        class="rounded-[24px] border border-white/8 shadow-soft p-4 bg-grey-1"
+        class="rounded-3xl border border-white/8 shadow-soft p-4 bg-grey-1"
       >
         <p class="text-md text-white font-semibold">Общее время</p>
         <p class="mt-1 text-3xl font-bold tabular-nums">
