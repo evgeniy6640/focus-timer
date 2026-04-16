@@ -23,7 +23,7 @@ const modalStore = useModalStore()
 
         <div class="mt-6 flex justify-center">
           <button
-            class="rounded-[16px] bg-white sm:text-2xl text-xl px-8 pt-2 pb-3 text-black cursor-pointer hover:bg-accent shadow-soft"
+            class="rounded-2xl bg-white sm:text-2xl text-xl px-8 pt-2.5 pb-3 text-black cursor-pointer hover:bg-accent shadow-soft"
             @click="modalStore.closeModal()"
           >
             Понятно
