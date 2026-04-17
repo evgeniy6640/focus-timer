@@ -60,6 +60,29 @@ html[data-theme='light'] {
 
   --shadow-soft: var(--app-shadow-soft);
   --text-shadow: var(--app-text-shadow);
+  --animate-flip-top: flip-top 0.17s cubic-bezier(0.37, 0.01, 0.2, 1) forwards;
+  --animate-flip-bottom: flip-bottom 0.18s cubic-bezier(0.22, 0.61, 0.36, 1)
+    0.17s forwards;
+
+  @keyframes flip-top {
+    0% {
+      transform: rotateX(0deg);
+    }
+
+    100% {
+      transform: rotateX(-90deg);
+    }
+  }
+
+  @keyframes flip-bottom {
+    0% {
+      transform: rotateX(90deg);
+    }
+
+    100% {
+      transform: rotateX(0deg);
+    }
+  }
 }
 
 @layer utilities {
