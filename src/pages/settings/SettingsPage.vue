@@ -23,7 +23,7 @@ const settingsItems = reactive<SettingItem[]>([
   {
     key: 'theme',
     title: 'Тема приложения',
-    description: 'Переключение между светлым и темным оформлением интерфейса.',
+    description: 'Переключение между светлым и темным оформлением интерфейса',
     icon: MoonStar,
     selectedOption: 'Темная',
     options: ['Темная', 'Светлая'],
@@ -32,7 +32,7 @@ const settingsItems = reactive<SettingItem[]>([
     key: 'autoplay',
     title: 'Автопроигрывание',
     description:
-      'Автоматический запуск следующего трека после завершения текущего.',
+      'Автоматический запуск следующего трека после завершения текущего',
     icon: PlayCircle,
     selectedOption: 'Вкл',
     options: ['Вкл', 'Выкл'],
@@ -40,7 +40,7 @@ const settingsItems = reactive<SettingItem[]>([
   {
     key: 'playerBar',
     title: 'Аудиоплеер',
-    description: 'Отображение и доступность встроенного музыкального плеера.',
+    description: 'Отображение и доступность встроенного музыкального плеера',
     icon: AudioLines,
     selectedOption: 'Вкл',
     options: ['Вкл', 'Выкл'],
