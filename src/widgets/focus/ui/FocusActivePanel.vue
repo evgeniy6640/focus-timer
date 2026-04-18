@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
             <span
               class="absolute top-[-0.5em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
             >
-              {{ item.current }}
+              {{ item.previous }}
             </span>
           </div>
 
