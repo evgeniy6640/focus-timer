@@ -1,18 +1,24 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { navigationItems } from '@/widgets/navigation/model/navigationItems'
 
 const route = useRoute()
+const mobileNavigationRef = ref<HTMLElement | null>(null)
 
 function isActive(path: string): boolean {
   return route.path === path
 }
+
+defineExpose({
+  getBottomOverlayElement: () => mobileNavigationRef.value,
+})
 </script>
 
 <template>
   <nav>
     <aside
-      class="fixed left-10 top-1/2 -translate-y-1/2 z-50 hidden w-30 bg-grey-1 backdrop-blur md:block rounded-full py-8 shadow-soft"
+      class="app-navigation-aside fixed left-10 top-1/2 -translate-y-1/2 z-50 hidden w-30 bg-grey-1 backdrop-blur md:block rounded-full py-8 shadow-soft"
     >
       <div class="flex h-full flex-col p-5">
         <div class="flex flex-col gap-2">
@@ -39,6 +45,7 @@ function isActive(path: string): boolean {
     </aside>
 
     <div
+      ref="mobileNavigationRef"
       class="fixed bottom-0 left-0 right-0 z-50 border-t border-white/8 bg-grey-1 rounded-[28px] px-6 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur md:hidden sm:my-6 sm:mx-10 my-4 mx-5 shadow-soft"
     >
       <div class="grid grid-cols-4">

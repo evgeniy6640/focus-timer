@@ -61,7 +61,7 @@ onMounted(() => {
 <template>
   <section class="max-w-3xl m-auto">
     <div
-      class="min-h-[calc(100vh-80px)] flex flex-col md:justify-center justify-start gap-5"
+      class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col md:justify-center justify-start gap-5"
     >
       <header class="space-y-3 text-center">
         <h1 class="text-3xl font-bold text-white sm:text-4xl sm:-mt-10 mt-2">
@@ -87,7 +87,7 @@ onMounted(() => {
         </p>
       </article>
 
-      <div class="space-y-3">
+      <div class="space-y-3 pb-4">
         <h2 class="text-xl font-bold ml-3 text-center">{{ listTitle }}</h2>
 
         <p v-if="isLoading" class="text-md text-white">Загрузка...</p>

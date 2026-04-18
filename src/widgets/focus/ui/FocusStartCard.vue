@@ -106,7 +106,7 @@ function handleStart() {
     </div>
   </header>
   <div
-    class="min-h-[calc(100vh-80px)] flex flex-col justify-center gap-5 font-consolas text-3xl sm:text-4xl md:pb-0 sm:pb-40 pb-10"
+    class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col justify-center gap-5 font-consolas text-3xl sm:text-4xl sm:pt-0 pt-30"
   >
     <div class="relative">
       <select

@@ -7,6 +7,7 @@ import { usePlayerStore } from '@/features/music/player/model/usePlayerStore'
 
 const playerStore = usePlayerStore()
 const isVolumeVisible = ref(false)
+const playerBarRef = ref<HTMLElement | null>(null)
 const volumeWrapperRef = ref<HTMLElement | null>(null)
 
 async function handleToggle() {
@@ -46,10 +47,15 @@ onMounted(() => {
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside)
 })
+
+defineExpose({
+  getBottomOverlayElement: () => playerBarRef.value,
+})
 </script>
 
 <template>
   <div
+    ref="playerBarRef"
     class="fixed bg-grey-4 rounded-t-2xl z-40 backdrop-blur max-w-325 m-auto bottom-0 left-2.5 right-2.5 sm:left-7 sm:right-7 md:left-47.5 lg:left-47 lg:right-7 xl:right-47 pb-32 md:pb-0 sm:pb-35"
   >
     <div v-if="playerStore.currentTrack" class="rounded-2xl md:pb-8">

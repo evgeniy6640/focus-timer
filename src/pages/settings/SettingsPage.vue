@@ -90,7 +90,7 @@ function setSelectedOption(item: SettingItem, option: string) {
 <template>
   <section class="mx-auto max-w-3xl">
     <div
-      class="min-h-[calc(100vh-80px)] flex flex-col md:justify-center justify-start gap-6"
+      class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col md:justify-center justify-start gap-6"
     >
       <header class="space-y-3 text-center">
         <h1 class="text-3xl font-bold text-white sm:text-4xl sm:-mt-10 mt-2">
