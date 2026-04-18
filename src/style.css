@@ -31,6 +31,7 @@
   --app-color-contrast-text: #000000;
   --app-shadow-soft: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
   --app-text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  --app-bottom-overlay-height: 0px;
 }
 
 html[data-theme='light'] {
@@ -105,6 +106,23 @@ body {
     background-color 0.25s ease,
     color 0.25s ease;
   font-family: var(--font-consolas);
+}
+
+.app-layout-main {
+  --app-content-viewport-height: calc(100vh - var(--app-bottom-overlay-height));
+  padding-bottom: calc(var(--app-bottom-overlay-height) + 1.25rem);
+}
+
+@media (min-width: 640px) {
+  .app-layout-main {
+    padding-bottom: calc(var(--app-bottom-overlay-height) + 2.5rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .app-navigation-aside {
+    top: calc(50% - (var(--app-bottom-overlay-height) / 2));
+  }
 }
 
 html[data-theme='light'] .text-white {

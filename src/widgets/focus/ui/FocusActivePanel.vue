@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
     </div>
   </header>
   <div
-    class="min-h-[calc(100vh-80px)] flex flex-col justify-center sm:gap-10 gap-6 font-consolas text-3xl sm:text-4xl md:pb-0 sm:pb-40 pb-20 text-center"
+    class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col justify-center sm:gap-10 gap-6 font-consolas text-3xl sm:text-4xl text-center sm:pt-0 pt-30"
   >
     <h1 class="bg-grey-1 rounded-[28px] pt-4 pb-5 px-8">
       <span

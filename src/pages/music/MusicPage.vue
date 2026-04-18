@@ -43,7 +43,7 @@ onMounted(() => {
 
 <template>
   <section
-    class="min-h-[calc(100vh-80px)] flex flex-col justify-center md:pb-33 pb-62"
+    class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col justify-center"
   >
     <header class="space-y-3 text-center mb-5">
       <h1 class="text-3xl font-bold text-white sm:text-4xl">Музыка</h1>
@@ -58,7 +58,7 @@ onMounted(() => {
       Пока нет доступных треков
     </p>
 
-    <div v-else class="space-y-3">
+    <div v-else class="space-y-3 pb-2">
       <TrackListItem
         v-for="track in tracks"
         :key="track.id"

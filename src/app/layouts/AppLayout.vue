@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useAppThemeStore } from '@/app/useAppThemeStore'
 import AppNavigation from '@/widgets/navigation/ui/AppNavigation.vue'
 import PlayerBar from '@/widgets/player/ui/PlayerBar.vue'
@@ -7,19 +8,83 @@ import { usePlayerBarVisibilityStore } from '@/features/music/player/model/usePl
 
 const appThemeStore = useAppThemeStore()
 const playerBarVisibilityStore = usePlayerBarVisibilityStore()
+
+type BottomOverlayExpose = {
+  getBottomOverlayElement: () => HTMLElement | null
+}
+
+const navigationRef = ref<BottomOverlayExpose | null>(null)
+const playerBarRef = ref<BottomOverlayExpose | null>(null)
+const bottomOverlayHeight = ref(0)
+
+let bottomOverlayObserver: ResizeObserver | null = null
+
+function updateBottomOverlayHeight() {
+  const navigationHeight =
+    navigationRef.value?.getBottomOverlayElement()?.getBoundingClientRect()
+      .height ?? 0
+  const playerBarHeight =
+    playerBarRef.value?.getBottomOverlayElement()?.getBoundingClientRect()
+      .height ?? 0
+
+  bottomOverlayHeight.value = Math.ceil(
+    Math.max(navigationHeight, playerBarHeight),
+  )
+}
+
+function observeBottomOverlays() {
+  bottomOverlayObserver?.disconnect()
+  bottomOverlayObserver = new ResizeObserver(() => {
+    updateBottomOverlayHeight()
+  })
+
+  const bottomOverlayElements = [
+    navigationRef.value?.getBottomOverlayElement(),
+    playerBarRef.value?.getBottomOverlayElement(),
+  ].filter((element): element is HTMLElement => element instanceof HTMLElement)
+
+  bottomOverlayElements.forEach((element) => {
+    bottomOverlayObserver?.observe(element)
+  })
+
+  updateBottomOverlayHeight()
+}
+
+onMounted(async () => {
+  await nextTick()
+  observeBottomOverlays()
+  window.addEventListener('resize', updateBottomOverlayHeight)
+})
+
+onBeforeUnmount(() => {
+  bottomOverlayObserver?.disconnect()
+  window.removeEventListener('resize', updateBottomOverlayHeight)
+})
+
+watch(
+  () => playerBarVisibilityStore.isPlayerBarVisible,
+  async () => {
+    await nextTick()
+    observeBottomOverlays()
+  },
+)
 </script>
 
 <template>
   <div
     class="min-h-screen bg-grey-3 text-white"
     :data-theme="appThemeStore.theme"
+    :style="{ '--app-bottom-overlay-height': `${bottomOverlayHeight}px` }"
   >
-    <AppNavigation />
-    <PlayerBar v-if="playerBarVisibilityStore.isPlayerBarVisible" />
+    <AppNavigation ref="navigationRef" />
+    <PlayerBar
+      v-if="playerBarVisibilityStore.isPlayerBarVisible"
+      ref="playerBarRef"
+    />
     <AppModal />
 
     <main
-      class="relative min-h-screen px-5 sm:px-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10 sm:py-10 py-5"
+      class="app-layout-main relative min-h-screen px-5 pt-5 sm:px-10 sm:pt-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10"
     >
       <div class="mx-auto w-full max-w-4xl xl:static relative">
         <router-view />
