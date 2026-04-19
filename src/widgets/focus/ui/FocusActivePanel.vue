@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 
 const props = defineProps<{
@@ -24,9 +24,49 @@ type FlipClockItem = {
 }
 
 const FLIP_DURATION_MS = 650
+const timeUnitLabels = ['Часы', 'Минуты', 'Секунды'] as const
 const flipClockItems = ref<FlipClockItem[]>([])
 const flipTimeouts = new Map<number, number>()
 const modalStore = useModalStore()
+
+const timeGroups = computed(() => {
+  const groups: Array<{
+    key: string
+    label: string
+    items: FlipClockItem[]
+    separator: string | null
+  }> = []
+
+  let currentGroup: FlipClockItem[] = []
+  let groupIndex = 0
+
+  flipClockItems.value.forEach((item) => {
+    if (item.type === 'separator') {
+      groups.push({
+        key: `time-group-${groupIndex}`,
+        label: timeUnitLabels[groupIndex] ?? '',
+        items: currentGroup,
+        separator: item.current,
+      })
+      currentGroup = []
+      groupIndex += 1
+      return
+    }
+
+    currentGroup.push(item)
+  })
+
+  if (currentGroup.length > 0) {
+    groups.push({
+      key: `time-group-${groupIndex}`,
+      label: timeUnitLabels[groupIndex] ?? '',
+      items: currentGroup,
+      separator: null,
+    })
+  }
+
+  return groups
+})
 
 function createFlipClockItems(value: string): FlipClockItem[] {
   return value.split('').map((char, index) => ({
@@ -190,65 +230,78 @@ function handleHelpClick() {
     </h1>
 
     <div
-      class="flex flex-nowrap items-center justify-center gap-[clamp(0.18rem,1.2vw,0.6rem)] tabular-nums"
+      class="flex flex-nowrap items-start justify-center gap-[clamp(0.18rem,1.2vw,0.6rem)] tabular-nums"
       role="timer"
       aria-live="off"
       :aria-label="`Таймер: ${props.displayTime}`"
     >
-      <template v-for="item in flipClockItems" :key="item.key">
-        <span
-          v-if="item.type === 'separator'"
-          class="inline-flex min-w-[clamp(0.5rem,2.4vw,0.9rem)] -translate-y-[0.08em] items-center justify-center text-[clamp(2.4rem,10vw,4.1rem)] leading-none font-bold text-white"
-        >
-          {{ item.previous }}
-        </span>
-
-        <div
-          v-else
-          class="relative h-[clamp(3.3rem,15vw,6rem)] w-[clamp(2.4rem,11vw,4.4rem)] rounded-xl [perspective:900px] after:absolute after:inset-x-0 after:top-1/2 after:z-[5] after:h-[4px] after:-translate-y-1/2 after:bg-grey-3 after:content-[''] bg-white"
-        >
+      <template v-for="group in timeGroups" :key="group.key">
+        <div class="flex flex-col items-center gap-2">
           <div
-            class="absolute left-0 top-0 flex h-1/2 w-full justify-center overflow-hidden rounded-t-xl rounded-b-[0.18rem] text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
+            class="flex items-center justify-center gap-[clamp(0.18rem,1.2vw,0.6rem)]"
           >
-            <span
-              class="absolute bottom-[-0.5em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
+            <div
+              v-for="item in group.items"
+              :key="item.key"
+              class="relative h-[clamp(3.3rem,15vw,6rem)] w-[clamp(2.4rem,11vw,4.4rem)] rounded-xl [perspective:900px] after:absolute after:inset-x-0 after:top-1/2 after:z-[5] after:h-[4px] after:-translate-y-1/2 after:bg-grey-3 after:content-[''] bg-white"
             >
-              {{ item.current }}
-            </span>
+              <div
+                class="absolute left-0 top-0 flex h-1/2 w-full justify-center overflow-hidden rounded-t-xl rounded-b-[0.18rem] text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
+              >
+                <span
+                  class="absolute bottom-[-0.5em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
+                >
+                  {{ item.current }}
+                </span>
+              </div>
+
+              <div
+                class="absolute bottom-0 left-0 flex sm:h-[calc(50%-1px)] h-[calc(50%-1px)] w-full justify-center overflow-hidden rounded-t-[0.18rem] rounded-b-xl 0,0,0,0.14), text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] bg-white shadow-[inset_0_-4px_6px_-4px_rgba(0,0,0,0.5)]"
+              >
+                <span
+                  class="absolute top-[-0.49em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
+                >
+                  {{ item.previous }}
+                </span>
+              </div>
+
+              <div
+                v-if="item.isFlipping"
+                class="animate-flip-top absolute left-0 top-0 z-[6] flex h-1/2 w-full justify-center overflow-hidden rounded-t-xl rounded-b-[0.18rem] text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform-origin:bottom] shadow-[inset_0_4px_6px_-4px_rgba(0,0,0,0.5)] bg-white border-black border-b-2 bg-white"
+              >
+                <span
+                  class="absolute bottom-[-0.5em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
+                >
+                  {{ item.previous }}
+                </span>
+              </div>
+
+              <div
+                v-if="item.isFlipping"
+                class="animate-flip-bottom absolute bottom-0 left-0 z-[7] flex h-1/2 w-full justify-center overflow-hidden rounded-t-[0.18rem] rounded-b-xl 0,0,0,0.14), text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform:rotateX(90deg)] [transform-origin:top] shadow-[inset_0_-4px_6px_-4px_rgba(0,0,0,0.5)] border-black border-t-2 sm:border-r-0 border-r bg-white"
+              >
+                <span
+                  class="absolute sm:top-[-0.51em] top-[-0.52em] left-[calc(50%+0.5px)] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
+                >
+                  {{ item.current }}
+                </span>
+              </div>
+            </div>
           </div>
 
-          <div
-            class="absolute bottom-0 left-0 flex sm:h-[calc(50%-1px)] h-[calc(50%-1px)] w-full justify-center overflow-hidden rounded-t-[0.18rem] rounded-b-xl 0,0,0,0.14), text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] bg-white shadow-[inset_0_-4px_6px_-4px_rgba(0,0,0,0.5)]"
+          <span
+            class="text-[clamp(0.65rem,2vw,1rem)] font-semibold leading-none tracking-[0.18em] uppercase text-white/75 mt-2 -mb-2"
           >
-            <span
-              class="absolute top-[-0.5em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
-            >
-              {{ item.previous }}
-            </span>
-          </div>
-
-          <div
-            v-if="item.isFlipping"
-            class="animate-flip-top absolute left-0 top-0 z-[6] flex h-1/2 w-full justify-center overflow-hidden rounded-t-xl rounded-b-[0.18rem] text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform-origin:bottom] shadow-[inset_0_4px_6px_-4px_rgba(0,0,0,0.5)] bg-white border-black border-b-2 bg-white"
-          >
-            <span
-              class="absolute bottom-[-0.5em] left-1/2 text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
-            >
-              {{ item.previous }}
-            </span>
-          </div>
-
-          <div
-            v-if="item.isFlipping"
-            class="animate-flip-bottom absolute bottom-0 left-0 z-[7] flex h-1/2 w-full justify-center overflow-hidden rounded-t-[0.18rem] rounded-b-xl 0,0,0,0.14), text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform:rotateX(90deg)] [transform-origin:top] shadow-[inset_0_-4px_6px_-4px_rgba(0,0,0,0.5)] border-black border-t-2 sm:border-r-0 border-r bg-white"
-          >
-            <span
-              class="absolute sm:top-[-0.51em] top-[-0.52em] left-[calc(50%+0.5px)] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2"
-            >
-              {{ item.current }}
-            </span>
-          </div>
+            {{ group.label }}
+          </span>
         </div>
+
+        <span
+          v-if="group.separator"
+          class="flex h-[clamp(3.3rem,15vw,6rem)] min-w-[clamp(0.5rem,2.4vw,0.9rem)] -translate-y-[0.08em] items-center justify-center text-[clamp(2.4rem,10vw,4.1rem)] leading-none font-bold text-white"
+        >
+          {{ group.separator }}
+        </span>
       </template>
     </div>
 
