@@ -46,7 +46,7 @@ onMounted(() => {
     class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col justify-center"
   >
     <header class="space-y-3 text-center mb-5">
-      <h1 class="text-3xl font-bold text-white sm:text-4xl">Музыка</h1>
+      <h1 class="text-3xl font-bold text-white sm:text-4xl mt-2">Музыка</h1>
     </header>
     <p v-if="isLoading" class="text-sm text-white/60">Загрузка...</p>
 
