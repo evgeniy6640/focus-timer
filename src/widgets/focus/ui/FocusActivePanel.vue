@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, watch } from 'vue'
+import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 
 const props = defineProps<{
   title: string
@@ -25,6 +26,7 @@ type FlipClockItem = {
 const FLIP_DURATION_MS = 650
 const flipClockItems = ref<FlipClockItem[]>([])
 const flipTimeouts = new Map<number, number>()
+const modalStore = useModalStore()
 
 function createFlipClockItems(value: string): FlipClockItem[] {
   return value.split('').map((char, index) => ({
@@ -119,6 +121,14 @@ onBeforeUnmount(() => {
   flipTimeouts.forEach((timeoutId) => window.clearTimeout(timeoutId))
   flipTimeouts.clear()
 })
+function handleHelpClick() {
+  modalStore.openModal({
+    title: 'Помощь',
+    message:
+      'Это приложение помогает фокусироваться на задачах и отслеживать активность \n \n' +
+      'В нём можно запускать таймер или секундомер для работы, включать музыку для концентрации и смотреть статистику по завершённым сессиям',
+  })
+}
 </script>
 
 <template>
@@ -144,8 +154,11 @@ onBeforeUnmount(() => {
       class="absolute xl:top-14 left-1/2 -translate-x-1/2 sm:text-4xl top-4 text-2xl"
       >focus-timer</span
     >
-    <div
-      class="absolute xl:top-10 xl:right-15.5 bg-grey-1 rounded-full p-5 shadow-soft top-0 right-0"
+    <button
+      type="button"
+      class="absolute xl:top-10 xl:right-15.5 bg-grey-1 rounded-full p-5 shadow-soft top-0 right-0 cursor-pointer hover:bg-accent transition-colors"
+      aria-label="Открыть подсказку"
+      @click="handleHelpClick"
     >
       <svg
         class="sm:size-8.25 size-5.5"
@@ -163,14 +176,14 @@ onBeforeUnmount(() => {
           stroke-linejoin="round"
         />
       </svg>
-    </div>
+    </button>
   </header>
   <div
     class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col justify-center sm:gap-10 gap-6 font-consolas text-3xl sm:text-4xl text-center sm:pt-0 pt-30"
   >
     <h1 class="bg-grey-1 rounded-[28px] pt-4 pb-5 px-8">
       <span
-        class="sm:text-5xl text-3xl font-semibold underline underline-offset-4 line-clamp-2"
+        class="sm:text-5xl text-3xl underline underline-offset-4 line-clamp-2"
       >
         {{ title }}
       </span>
