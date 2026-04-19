@@ -1,8 +1,19 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import type { SessionMode } from '@/entities/session/model/types'
+import type {
+  FocusSession,
+  SessionMode,
+} from '@/entities/session/model/types'
 import { sessionRepository } from '@/entities/session/api'
 import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
+import {
+  playTimerCompletedSound,
+  prepareTimerCompletedSound,
+} from '@/shared/lib/audio/timerCompletedSound'
+import {
+  prepareTimerCompletedNotification,
+  showTimerCompletedNotification,
+} from '@/shared/lib/notifications/timerCompletedNotification'
 import { useActiveSessionStore } from '@/features/focus/start-session/model/useActiveSessionStore'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 import FocusStartCard from '@/widgets/focus/ui/FocusStartCard.vue'
@@ -31,6 +42,11 @@ function handleStart(payload: {
 }) {
   try {
     store.startSession(payload)
+
+    if (payload.mode === 'timer') {
+      prepareTimerCompletedSound()
+      void prepareTimerCompletedNotification()
+    }
   } catch (error) {
     const message =
       error instanceof Error ? error.message : 'Не удалось запустить сессию'
@@ -40,6 +56,16 @@ function handleStart(payload: {
       message,
     })
   }
+}
+
+function notifyTimerCompleted(completed: FocusSession) {
+  modalStore.openModal({
+    title: 'Таймер завершён',
+    message: `Время вышло\n\nЗадача «${completed.taskTitle}» завершена`,
+  })
+
+  void playTimerCompletedSound()
+  showTimerCompletedNotification(completed)
 }
 
 async function handleFinish() {
@@ -55,6 +81,7 @@ async function autoFinishExpiredTimer() {
   const completed = store.finishSession(now.value)
   if (!completed) return
 
+  notifyTimerCompleted(completed)
   await sessionRepository.addCompleted(completed)
 }
 
