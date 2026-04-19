@@ -6,10 +6,17 @@ export const useModalStore = defineStore('modal', () => {
   const title = ref('')
   const message = ref('')
 
-  function openErrorModal(payload: { title?: string; message: string }) {
-    title.value = payload.title ?? 'Ошибка'
+  function openModal(payload: { title?: string; message: string }) {
+    title.value = payload.title ?? ''
     message.value = payload.message
     isOpen.value = true
+  }
+
+  function openErrorModal(payload: { title?: string; message: string }) {
+    openModal({
+      title: payload.title ?? 'Ошибка',
+      message: payload.message,
+    })
   }
 
   function closeModal() {
@@ -22,6 +29,7 @@ export const useModalStore = defineStore('modal', () => {
     isOpen,
     title,
     message,
+    openModal,
     openErrorModal,
     closeModal,
   }

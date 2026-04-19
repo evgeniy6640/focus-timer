@@ -12,11 +12,11 @@ const modalStore = useModalStore()
       @click="modalStore.closeModal()"
     >
       <div
-        class="rounded-[28px] max-w-md bg-grey-3 py-6 px-12 shadow-soft sm:m-0 m-4"
+        class="rounded-[28px] max-w-xl bg-grey-3 sm:py-6 sm:px-12 py-6 px-6 shadow-soft sm:m-0 m-4 "
         @click.stop
       >
         <div class="mb-6">
-          <h2 class="sm:text-2xl text-xl font-semibold text-white shadow-text">
+          <h2 class="sm:text-2xl text-xl text-white shadow-text whitespace-pre-line">
             {{ modalStore.message }}
           </h2>
         </div>

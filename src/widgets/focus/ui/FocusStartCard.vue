@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, watch } from 'vue'
 import type { SessionMode } from '@/entities/session/model/types'
+import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 
 const emit = defineEmits<{
   start: [
@@ -17,6 +18,7 @@ const taskTitle = ref('')
 const hours = ref(0)
 const minutes = ref(25)
 const seconds = ref(0)
+const modalStore = useModalStore()
 
 const options = {
   stopwatch: 'Секундомер',
@@ -59,6 +61,15 @@ function handleStart() {
       mode.value === 'timer' ? plannedDurationMs.value : undefined,
   })
 }
+
+function handleHelpClick() {
+  modalStore.openModal({
+    title: 'Помощь',
+    message:
+      'Это приложение помогает фокусироваться на задачах и отслеживать активность \n \n' +
+      'В нём можно запускать таймер или секундомер для работы, включать музыку для концентрации и смотреть статистику по завершённым сессиям',
+  })
+}
 </script>
 
 <template>
@@ -84,8 +95,11 @@ function handleStart() {
       class="absolute xl:top-14 left-1/2 -translate-x-1/2 sm:text-4xl top-4 text-2xl"
       >focus-timer</span
     >
-    <div
-      class="absolute xl:top-10 xl:right-15.5 bg-grey-1 rounded-full p-5 shadow-soft top-0 right-0"
+    <button
+      type="button"
+      class="absolute xl:top-10 xl:right-15.5 bg-grey-1 rounded-full p-5 shadow-soft top-0 right-0 cursor-pointer hover:bg-accent transition-colors"
+      aria-label="Открыть подсказку"
+      @click="handleHelpClick"
     >
       <svg
         class="sm:size-8.25 size-5.5"
@@ -103,7 +117,7 @@ function handleStart() {
           stroke-linejoin="round"
         />
       </svg>
-    </div>
+    </button>
   </header>
   <div
     class="min-h-[calc(var(--app-content-viewport-height)-80px)] flex flex-col justify-center gap-5 font-consolas text-3xl sm:text-4xl sm:pt-0 pt-30"
