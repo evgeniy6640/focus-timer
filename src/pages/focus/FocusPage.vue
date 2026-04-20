@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import type {
-  FocusSession,
-  SessionMode,
-} from '@/entities/session/model/types'
+import type { FocusSession, SessionMode } from '@/entities/session/model/types'
 import { sessionRepository } from '@/entities/session/api'
 import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 import {
