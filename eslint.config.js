@@ -11,6 +11,14 @@ export default [
     ignores: ['dist/**'],
   },
   js.configs.recommended,
+  {
+    files: ['eslint.config.js', 'scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
   ...pluginVue.configs['flat/recommended'],
   {
     files: ['**/*.{ts,vue}'],

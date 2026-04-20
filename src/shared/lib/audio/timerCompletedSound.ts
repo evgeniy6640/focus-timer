@@ -1,4 +1,4 @@
-const TIMER_COMPLETED_SOUND_URL = '/sounds/finish.mp3'
+const TIMER_COMPLETED_SOUND_URL = `${import.meta.env.BASE_URL}sounds/finish.mp3`
 
 let timerCompletedAudio: HTMLAudioElement | null = null
 
