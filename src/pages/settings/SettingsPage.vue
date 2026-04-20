@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import { reactive } from 'vue'
-import { AudioLines, MoonStar, PlayCircle } from 'lucide-vue-next'
+import { AudioLines, MoonStar, PlayCircle, Trash2 } from 'lucide-vue-next'
 import { useAppThemeStore } from '@/app/useAppThemeStore'
+import { sessionRepository } from '@/entities/session/api'
 import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
 import { usePlayerBarVisibilityStore } from '@/features/music/player/model/usePlayerBarVisibilityStore'
+import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 
 interface SettingItem {
   key: 'theme' | 'autoplay' | 'playerBar'
@@ -18,6 +20,7 @@ interface SettingItem {
 const appThemeStore = useAppThemeStore()
 const playerAutoplayStore = usePlayerAutoplayStore()
 const playerBarVisibilityStore = usePlayerBarVisibilityStore()
+const modalStore = useModalStore()
 
 const settingsItems = reactive<SettingItem[]>([
   {
@@ -84,6 +87,27 @@ function setSelectedOption(item: SettingItem, option: string) {
   }
 
   item.selectedOption = option
+}
+
+function handleClearStatsClick() {
+  modalStore.openConfirmModal({
+    message: 'Очистить всю статистику?\n\nВсе завершённые сессии будут удалены',
+    confirmLabel: 'Подтвердить',
+    cancelLabel: 'Отмена',
+    onConfirm: handleConfirmClearStats,
+  })
+}
+
+async function handleConfirmClearStats() {
+  try {
+    await sessionRepository.clearCompleted()
+    modalStore.closeModal()
+  } catch {
+    modalStore.openErrorModal({
+      title: 'Не удалось очистить статистику',
+      message: 'Попробуйте снова',
+    })
+  }
 }
 </script>
 
@@ -153,6 +177,39 @@ function setSelectedOption(item: SettingItem, option: string) {
                 {{ option }}
               </button>
             </div>
+          </div>
+        </article>
+
+        <article
+          class="rounded-[28px] border border-white/8 bg-grey-1 p-4 shadow-soft sm:p-5"
+        >
+          <div
+            class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div class="flex items-center gap-4">
+              <div
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-grey-2 text-white"
+              >
+                <Trash2 class="h-5 w-5" />
+              </div>
+
+              <div class="space-y-1">
+                <h2 class="text-lg font-semibold text-white">
+                  Очистить статистику
+                </h2>
+                <p class="max-w-xl text-sm leading-6 text-white/60">
+                  Удаляет все завершённые сессии из локальной статистики
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="rounded-2xl border border-white/8 bg-grey-3 px-5 py-3 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+              @click="handleClearStatsClick"
+            >
+              Очистить
+            </button>
           </div>
         </article>
       </div>

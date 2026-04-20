@@ -56,4 +56,8 @@ export const localSessionRepository: SessionRepository = {
     sessions.push(session)
     writeAll(sessions)
   },
+
+  async clearCompleted() {
+    writeAll([])
+  },
 }
