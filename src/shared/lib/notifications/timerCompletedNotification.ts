@@ -1,6 +1,7 @@
 import type { FocusSession } from '@/entities/session/model/types'
 
 const TIMER_COMPLETED_NOTIFICATION_TAG = 'focus-timer-completed'
+const APP_FAVICON_URL = `${import.meta.env.BASE_URL}favicon.svg`
 
 function hasNotificationSupport() {
   return typeof window !== 'undefined' && 'Notification' in window
@@ -24,7 +25,7 @@ export function showTimerCompletedNotification(completed: FocusSession) {
   const notification = new Notification('Таймер завершён', {
     body: `Задача «${completed.taskTitle}» выполнена`,
     tag: TIMER_COMPLETED_NOTIFICATION_TAG,
-    icon: '/favicon.svg',
+    icon: APP_FAVICON_URL,
   })
 
   notification.onclick = () => {
