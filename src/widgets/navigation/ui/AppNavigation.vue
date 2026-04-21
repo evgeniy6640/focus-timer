@@ -46,7 +46,7 @@ defineExpose({
 
     <div
       ref="mobileNavigationRef"
-      class="fixed bottom-0 left-0 right-0 z-50 border-t border-white/8 bg-grey-1 rounded-[28px] px-6 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur md:hidden sm:my-6 sm:mx-10 my-4 mx-5 shadow-soft"
+      class="fixed bottom-4 left-5 right-5 z-50 border-t border-white/8 bg-grey-1 rounded-[28px] px-6 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 backdrop-blur shadow-soft md:hidden sm:bottom-6 sm:left-10 sm:right-10"
     >
       <div class="grid grid-cols-4">
         <RouterLink
