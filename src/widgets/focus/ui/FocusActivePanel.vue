@@ -249,7 +249,7 @@ function handleHelpClick() {
                 class="absolute left-0 top-0 flex h-1/2 w-full justify-center overflow-hidden rounded-t-xl text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
               >
                 <span
-                  class="absolute bottom-[-0.5em] left-1/2 translate-y-[2px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
+                  class="absolute bottom-[-0.5em] left-1/2 translate-y-[3px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
                 >
                   {{ item.current }}
                 </span>
@@ -259,7 +259,7 @@ function handleHelpClick() {
                 class="absolute bottom-0 left-0 flex sm:h-[calc(50%+1px)] h-[calc(50%+1px)] sm:w-[calc(100%-1px)] w-[calc(100%+0.5px)] justify-center overflow-hidden rounded-b-xl 0,0,0,0.14), text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] border-grey-3 border-t-1 bg-white shadow-[inset_0_-4px_6px_-4px_rgba(0,0,0,0.5)]"
               >
                 <span
-                  class="absolute top-[-0.49em] left-1/2 translate-y-[2px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
+                  class="absolute top-[-0.49em] left-1/2 translate-y-[3px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
                 >
                   {{ item.previous }}
                 </span>
@@ -270,7 +270,7 @@ function handleHelpClick() {
                 class="animate-flip-top absolute left-0 top-0 z-[6] flex h-1/2 w-full justify-center overflow-hidden rounded-t-xl text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform-origin:bottom] shadow-[inset_0_4px_6px_-4px_rgba(0,0,0,0.5)] border-grey-3 border-b-1 bg-white"
               >
                 <span
-                  class="absolute bottom-[-0.5em] left-1/2 translate-y-[2px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
+                  class="absolute bottom-[-0.5em] left-1/2 translate-y-[3px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
                 >
                   {{ item.previous }}
                 </span>
@@ -281,7 +281,7 @@ function handleHelpClick() {
                 class="animate-flip-bottom absolute bottom-0 left-0 z-[7] flex h-1/2 sm:w-full w-[calc(100%+0.5px)] justify-center overflow-hidden rounded-b-xl 0,0,0,0.14), text-black [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform:rotateX(90deg)] [transform-origin:top] shadow-[inset_0_-4px_6px_-4px_rgba(0,0,0,0.5)] border-grey-3 border-t-1 border-r-0 border-l-0 bg-white"
               >
                 <span
-                  class="absolute top-[-0.51em] sm:left-[calc(50%)] left-1/2 translate-y-[2px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
+                  class="absolute top-[-0.51em] sm:left-[calc(50%)] left-1/2 translate-y-[3px] text-[clamp(2.7rem,12vw,4.8rem)] leading-none font-bold text-black -translate-x-1/2 sm:translate-y-0"
                 >
                   {{ item.current }}
                 </span>
