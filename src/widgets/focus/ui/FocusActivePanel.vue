@@ -290,7 +290,7 @@ function handleHelpClick() {
           </div>
 
           <span
-            class="text-[clamp(0.65rem,2vw,1rem)] font-semibold leading-none tracking-[0.18em] uppercase text-white/75 mt-2 -mb-2"
+            class="text-[clamp(0.65rem,2vw,1rem)] font-semibold leading-none tracking-[0.18em] uppercase text-white mt-2 -mb-2"
           >
             {{ group.label }}
           </span>
