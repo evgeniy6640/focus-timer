@@ -58,7 +58,7 @@ onMounted(() => {
       Пока нет доступных треков
     </p>
 
-    <div v-else class="space-y-3 pb-2">
+    <div v-else class="space-y-3">
       <TrackListItem
         v-for="track in tracks"
         :key="track.id"

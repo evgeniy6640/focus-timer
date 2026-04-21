@@ -87,7 +87,7 @@ onMounted(() => {
         </p>
       </article>
 
-      <div class="space-y-3 pb-4">
+      <div class="space-y-3">
         <h2 class="text-xl font-bold ml-3 text-center">{{ listTitle }}</h2>
 
         <p v-if="isLoading" class="text-md text-white">Загрузка...</p>

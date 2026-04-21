@@ -72,7 +72,7 @@ watch(
 
 <template>
   <div
-    class="min-h-screen bg-grey-3 text-white"
+    class="app-layout-shell bg-grey-3 text-white"
     :data-theme="appThemeStore.theme"
     :style="{ '--app-bottom-overlay-height': `${bottomOverlayHeight}px` }"
   >
@@ -84,7 +84,7 @@ watch(
     <AppModal />
 
     <main
-      class="app-layout-main relative min-h-screen px-5 pt-5 sm:px-10 sm:pt-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10"
+      class="app-layout-main relative px-5 pt-5 sm:px-10 sm:pt-10 xl:px-50 lg:pl-50 lg:pr-10 md:pl-50 md:pr-10"
     >
       <div class="mx-auto w-full max-w-4xl xl:static relative">
         <router-view />
