@@ -170,6 +170,10 @@ html[data-theme='light'] .text-black {
   color: var(--app-color-contrast-text);
 }
 
+html[data-theme='light'] .border-black {
+  border-color: var(--app-color-surface-muted);
+}
+
 html[data-theme='light'] .hover\:bg-accent:hover {
   background-color: var(--app-color-accent);
 }
