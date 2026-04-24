@@ -76,6 +76,11 @@ watch(
     :data-theme="appThemeStore.theme"
     :style="{ '--app-bottom-overlay-height': `${bottomOverlayHeight}px` }"
   >
+    <div
+      v-if="!playerBarVisibilityStore.isPlayerBarVisible"
+      aria-hidden="true"
+      class="pointer-events-none fixed bottom-0 left-2.5 right-2.5 z-40 m-auto max-w-325 rounded-t-2xl bg-grey-4 pb-32 backdrop-blur sm:left-7 sm:right-7 sm:pb-35 md:hidden"
+    />
     <AppNavigation ref="navigationRef" />
     <PlayerBar
       v-if="playerBarVisibilityStore.isPlayerBarVisible"
