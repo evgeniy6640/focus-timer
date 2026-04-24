@@ -15,6 +15,7 @@ type BottomOverlayExpose = {
 
 const navigationRef = ref<BottomOverlayExpose | null>(null)
 const playerBarRef = ref<BottomOverlayExpose | null>(null)
+const playerBarBackdropRef = ref<HTMLElement | null>(null)
 const bottomOverlayHeight = ref(0)
 
 let bottomOverlayObserver: ResizeObserver | null = null
@@ -26,9 +27,11 @@ function updateBottomOverlayHeight() {
   const playerBarHeight =
     playerBarRef.value?.getBottomOverlayElement()?.getBoundingClientRect()
       .height ?? 0
+  const playerBarBackdropHeight =
+    playerBarBackdropRef.value?.getBoundingClientRect().height ?? 0
 
   bottomOverlayHeight.value = Math.ceil(
-    Math.max(navigationHeight, playerBarHeight),
+    Math.max(navigationHeight, playerBarHeight, playerBarBackdropHeight),
   )
 }
 
@@ -41,6 +44,7 @@ function observeBottomOverlays() {
   const bottomOverlayElements = [
     navigationRef.value?.getBottomOverlayElement(),
     playerBarRef.value?.getBottomOverlayElement(),
+    playerBarBackdropRef.value,
   ].filter((element): element is HTMLElement => element instanceof HTMLElement)
 
   bottomOverlayElements.forEach((element) => {
@@ -78,6 +82,7 @@ watch(
   >
     <div
       v-if="!playerBarVisibilityStore.isPlayerBarVisible"
+      ref="playerBarBackdropRef"
       aria-hidden="true"
       class="pointer-events-none fixed bottom-0 left-2.5 right-2.5 z-40 m-auto max-w-325 rounded-t-2xl bg-grey-4 pb-32 backdrop-blur sm:left-7 sm:right-7 sm:pb-35 md:hidden"
     />
