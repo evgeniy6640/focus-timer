@@ -1,7 +1,6 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { Track } from '@/entities/track/model/types'
-import { createAudioPlayerController } from '@/features/music/player/lib/createAudioPlayerController'
 import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
 
 type PlayNextOptions = {
@@ -11,17 +10,14 @@ type PlayNextOptions = {
 export const usePlayerStore = defineStore('player', () => {
   const playerAutoplayStore = usePlayerAutoplayStore()
   const currentTrack = ref<Track | null>(null)
+  const isPlaying = ref(false)
   const playlist = ref<Track[]>([])
-  const playerController = createAudioPlayerController({
-    onEnded: async () => {
-      if (playerAutoplayStore.isAutoplayEnabled && hasNext.value) {
-        await playNext()
-      }
-    },
-    onError: (error) => {
-      console.error('Failed to play track:', error)
-    },
-  })
+  const currentTimeSec = ref(0)
+  const durationSec = ref(0)
+  const volume = ref(1)
+
+  const audio = new Audio()
+  audio.volume = volume.value
 
   const currentTrackId = computed(() => currentTrack.value?.id ?? null)
 
@@ -41,13 +37,20 @@ export const usePlayerStore = defineStore('player', () => {
     )
   })
 
-  function setPlaylist(tracks: Track[]) {
-    playlist.value = tracks
+  const progressPercent = computed(() => {
+    if (!durationSec.value || durationSec.value <= 0) return 0
+    return Math.min(100, (currentTimeSec.value / durationSec.value) * 100)
+  })
 
-    if (!currentTrackId.value) return
+  audio.addEventListener('loadedmetadata', () => {
+    durationSec.value = Number.isFinite(audio.duration) ? audio.duration : 0
+  })
 
-    const nextCurrentTrack =
-      tracks.find((track) => track.id === currentTrackId.value) ?? null
+  audio.addEventListener('timeupdate', () => {
+    currentTimeSec.value = Number.isFinite(audio.currentTime)
+      ? audio.currentTime
+      : 0
+  })
 
   audio.addEventListener('ended', async () => {
     currentTimeSec.value = durationSec.value
@@ -57,8 +60,16 @@ export const usePlayerStore = defineStore('player', () => {
       return
     }
 
-    currentTrack.value = null
-    playerController.stop()
+    isPlaying.value = false
+  })
+
+  audio.addEventListener('error', () => {
+    isPlaying.value = false
+    console.error('Audio playback error')
+  })
+
+  function setPlaylist(tracks: Track[]) {
+    playlist.value = tracks
   }
 
   async function playTrack(track: Track) {
@@ -66,25 +77,32 @@ export const usePlayerStore = defineStore('player', () => {
       const isNewTrack = currentTrack.value?.id !== track.id
 
       if (isNewTrack) {
-        playerController.pause()
-        playerController.setSource(track.audioUrl, track.durationSec)
+        audio.pause()
+        isPlaying.value = false
+        currentTimeSec.value = 0
+        durationSec.value = track.durationSec
+
+        audio.src = track.audioUrl
         currentTrack.value = track
       }
 
-      await playerController.play()
+      await audio.play()
+      isPlaying.value = true
     } catch (error) {
+      isPlaying.value = false
       console.error('Failed to play track:', error)
     }
   }
 
   function pause() {
-    playerController.pause()
+    audio.pause()
+    isPlaying.value = false
   }
 
   async function toggleTrack(track: Track) {
     const isCurrentTrack = currentTrack.value?.id === track.id
 
-    if (isCurrentTrack && playerController.isPlaying.value) {
+    if (isCurrentTrack && isPlaying.value) {
       pause()
       return
     }
@@ -126,22 +144,27 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   function seek(nextTimeSec: number) {
-    playerController.seek(nextTimeSec)
+    const safeTime = Math.max(0, Math.min(nextTimeSec, durationSec.value || 0))
+    audio.currentTime = safeTime
+    currentTimeSec.value = safeTime
   }
 
   function setVolume(nextVolume: number) {
-    playerController.setVolume(nextVolume)
+    const safeVolume = Math.max(0, Math.min(nextVolume, 1))
+    volume.value = safeVolume
+    audio.volume = safeVolume
   }
 
   return {
     currentTrack,
     currentTrackId,
     currentTrackIndex,
-    isPlaying: playerController.isPlaying,
+    isPlaying,
     playlist,
-    currentTimeSec: playerController.currentTimeSec,
-    durationSec: playerController.durationSec,
-    volume: playerController.volume,
+    currentTimeSec,
+    durationSec,
+    volume,
+    progressPercent,
     hasPrevious,
     hasNext,
     setPlaylist,
