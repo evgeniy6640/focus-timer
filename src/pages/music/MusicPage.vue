@@ -1,43 +1,25 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { trackRepository } from '@/entities/track/api'
-import type { Track } from '@/entities/track/model/types'
+import { onMounted, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useTrackLibraryStore } from '@/entities/track/model/useTrackLibraryStore'
 import TrackListItem from '@/entities/track/ui/TrackListItem.vue'
 import { usePlayerStore } from '@/features/music/player/model/usePlayerStore'
 
 const playerStore = usePlayerStore()
-
-const tracks = ref<Track[]>([])
-const isLoading = ref(false)
-const errorMessage = ref('')
-
-async function loadTracks() {
-  isLoading.value = true
-  errorMessage.value = ''
-
-  try {
-    tracks.value = await trackRepository.list()
-  } catch {
-    errorMessage.value = 'Не удалось загрузить список треков'
-  } finally {
-    isLoading.value = false
-  }
-}
-
-const hasTracks = computed(() => tracks.value.length > 0)
+const trackLibraryStore = useTrackLibraryStore()
+const { tracks, isLoading, errorMessage, hasTracks } =
+  storeToRefs(trackLibraryStore)
 
 watch(
   tracks,
   (value) => {
-    if (value.length > 0) {
-      playerStore.setPlaylist(value)
-    }
+    playerStore.setPlaylist(value)
   },
   { immediate: true },
 )
 
 onMounted(() => {
-  loadTracks()
+  void trackLibraryStore.loadTracks()
 })
 </script>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-vue-next'
+import TrackCover from '@/entities/track/ui/TrackCover.vue'
 import { formatTrackDuration } from '@/shared/lib/time/formatTrackDuration'
 import { formatPlayerTime } from '@/shared/lib/time/formatPlayerTime'
 import { usePlayerStore } from '@/features/music/player/model/usePlayerStore'
@@ -63,19 +64,11 @@ defineExpose({
         <div
           class="flex items-center border border-white/8 gap-3 sm:mb-2 pl-4 pr-4 sm:pr-6 py-3 bg-grey-1 rounded-[20px] mb-1 shadow-soft"
         >
-          <img
-            v-if="playerStore.currentTrack.coverUrl"
-            :src="playerStore.currentTrack.coverUrl"
-            :alt="playerStore.currentTrack.title"
-            class="h-12 w-12 rounded-xl object-cover"
+          <TrackCover
+            :title="playerStore.currentTrack.title"
+            :cover-url="playerStore.currentTrack.coverUrl"
+            size-class="h-12 w-12"
           />
-
-          <div
-            v-else
-            class="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100 text-xs text-gray-400"
-          >
-            No Cover
-          </div>
 
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-semibold">
@@ -130,7 +123,7 @@ defineExpose({
 
             <div
               v-if="isVolumeVisible"
-              class="absolute -right-9.25 sm:-right-7.25 -top-20 px-4 py-2 pt-3 pb-2.5 border rounded-full bg-grey-1 -rotate-90 cursor-pointer z-30"
+              class="absolute -right-9.25 sm:-right-7.25 -top-20 px-4 py-2 pt-4 pb-2.5 border rounded-full bg-grey-1 -rotate-90 cursor-pointer z-30"
             >
               <input
                 type="range"

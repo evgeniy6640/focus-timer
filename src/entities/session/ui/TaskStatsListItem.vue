@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getSessionModeLabel } from '@/entities/session/lib/getSessionModeLabel'
 import type { TaskStatsItem } from '@/entities/session/model/taskStats'
 import { formatDateTime } from '@/shared/lib/time/formatDateTime'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
@@ -6,10 +7,6 @@ import { formatDuration } from '@/shared/lib/time/formatDuration'
 defineProps<{
   item: TaskStatsItem
 }>()
-
-function getModeLabel(mode: TaskStatsItem['mode']): string {
-  return mode === 'timer' ? 'Таймер' : 'Секундомер'
-}
 </script>
 
 <template>
@@ -23,7 +20,7 @@ function getModeLabel(mode: TaskStatsItem['mode']): string {
         </h3>
 
         <p class="mt-1 text-md text-white/60">
-          {{ getModeLabel(item.mode) }}
+          {{ getSessionModeLabel(item.mode) }}
         </p>
 
         <p class="mt-1 text-md text-white/60">

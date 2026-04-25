@@ -1,3 +1,5 @@
+import { readJsonStorage, writeJsonStorage } from '@/shared/lib/browser/storage'
+
 const STORAGE_KEY = 'focus-productivity.player-autoplay'
 
 interface PlayerAutoplaySnapshot {
@@ -15,17 +17,11 @@ function isPlayerAutoplaySnapshot(
 }
 
 export function readPlayerAutoplay(): boolean {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return true
-
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    return isPlayerAutoplaySnapshot(parsed) ? parsed.isEnabled : true
-  } catch {
-    return true
-  }
+  return readJsonStorage(STORAGE_KEY, isPlayerAutoplaySnapshot, {
+    isEnabled: true,
+  }).isEnabled
 }
 
 export function writePlayerAutoplay(isEnabled: boolean): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ isEnabled }))
+  writeJsonStorage(STORAGE_KEY, { isEnabled })
 }

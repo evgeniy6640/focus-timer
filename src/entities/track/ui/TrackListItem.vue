@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Track } from '@/entities/track/model/types'
 import { Pause, Play } from 'lucide-vue-next'
+import TrackCover from '@/entities/track/ui/TrackCover.vue'
 import { formatTrackDuration } from '@/shared/lib/time/formatTrackDuration'
 
 defineProps<{
@@ -22,19 +23,11 @@ const emit = defineEmits<{
     "
   >
     <div class="flex items-center gap-4">
-      <img
-        v-if="track.coverUrl"
-        :src="track.coverUrl"
-        :alt="track.title"
-        class="h-16 w-16 rounded-[16px] object-cover"
+      <TrackCover
+        :title="track.title"
+        :cover-url="track.coverUrl"
+        rounded-class="rounded-[16px]"
       />
-
-      <div
-        v-else
-        class="flex h-16 w-16 items-center justify-center rounded-xl bg-gray-100 text-xs text-gray-400"
-      >
-        No Cover
-      </div>
 
       <div class="min-w-0 flex-1">
         <h3 class="truncate text-base font-semibold">

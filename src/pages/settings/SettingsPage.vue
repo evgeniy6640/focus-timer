@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
-import { reactive } from 'vue'
+import { computed } from 'vue'
 import { AudioLines, MoonStar, PlayCircle, Trash2 } from 'lucide-vue-next'
 import { useAppThemeStore } from '@/app/useAppThemeStore'
-import { sessionRepository } from '@/entities/session/api'
+import { useCompletedSessionsStore } from '@/entities/session/model/useCompletedSessionsStore'
 import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
 import { usePlayerBarVisibilityStore } from '@/features/music/player/model/usePlayerBarVisibilityStore'
 import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
@@ -13,22 +13,21 @@ interface SettingItem {
   title: string
   description: string
   icon: Component
-  selectedOption: string
   options: [string, string]
 }
 
 const appThemeStore = useAppThemeStore()
+const completedSessionsStore = useCompletedSessionsStore()
 const playerAutoplayStore = usePlayerAutoplayStore()
 const playerBarVisibilityStore = usePlayerBarVisibilityStore()
 const modalStore = useModalStore()
 
-const settingsItems = reactive<SettingItem[]>([
+const settingsItems: SettingItem[] = [
   {
     key: 'theme',
     title: 'Тема приложения',
     description: 'Переключение между светлым и темным оформлением интерфейса',
     icon: MoonStar,
-    selectedOption: 'Темная',
     options: ['Темная', 'Светлая'],
   },
   {
@@ -37,7 +36,6 @@ const settingsItems = reactive<SettingItem[]>([
     description:
       'Автоматический запуск следующего трека после завершения текущего',
     icon: PlayCircle,
-    selectedOption: 'Вкл',
     options: ['Вкл', 'Выкл'],
   },
   {
@@ -45,29 +43,20 @@ const settingsItems = reactive<SettingItem[]>([
     title: 'Аудиоплеер',
     description: 'Отображение и доступность встроенного музыкального плеера',
     icon: AudioLines,
-    selectedOption: 'Вкл',
     options: ['Вкл', 'Выкл'],
   },
-])
+]
+
+const selectedOptions = computed(() => {
+  return {
+    theme: appThemeStore.theme === 'dark' ? 'Темная' : 'Светлая',
+    autoplay: playerAutoplayStore.isAutoplayEnabled ? 'Вкл' : 'Выкл',
+    playerBar: playerBarVisibilityStore.isPlayerBarVisible ? 'Вкл' : 'Выкл',
+  } satisfies Record<SettingItem['key'], string>
+})
 
 function getSelectedOption(item: SettingItem): string {
-  if (item.key === 'theme') {
-    return appThemeStore.theme === 'dark' ? item.options[0] : item.options[1]
-  }
-
-  if (item.key === 'autoplay') {
-    return playerAutoplayStore.isAutoplayEnabled
-      ? item.options[0]
-      : item.options[1]
-  }
-
-  if (item.key === 'playerBar') {
-    return playerBarVisibilityStore.isPlayerBarVisible
-      ? item.options[0]
-      : item.options[1]
-  }
-
-  return item.selectedOption
+  return selectedOptions.value[item.key]
 }
 
 function setSelectedOption(item: SettingItem, option: string) {
@@ -85,8 +74,6 @@ function setSelectedOption(item: SettingItem, option: string) {
     playerBarVisibilityStore.setPlayerBarVisibility(option === item.options[0])
     return
   }
-
-  item.selectedOption = option
 }
 
 function handleClearStatsClick() {
@@ -100,7 +87,7 @@ function handleClearStatsClick() {
 
 async function handleConfirmClearStats() {
   try {
-    await sessionRepository.clearCompleted()
+    await completedSessionsStore.clearCompleted()
     modalStore.closeModal()
   } catch {
     modalStore.openErrorModal({
@@ -125,7 +112,7 @@ async function handleConfirmClearStats() {
       <div class="space-y-4">
         <article
           v-for="item in settingsItems"
-          :key="item.title"
+          :key="item.key"
           class="rounded-[28px] border border-white/8 bg-grey-1 p-4 shadow-soft sm:p-5"
         >
           <div
@@ -205,7 +192,7 @@ async function handleConfirmClearStats() {
 
             <button
               type="button"
-              class="rounded-2xl border border-white/8 bg-grey-3 px-5 py-3 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
+              class="rounded-2xl min-w-50 max-w-50 sm:m-0 m-auto border border-white/8 bg-grey-3 px-5 py-3 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white cursor-pointer"
               @click="handleClearStatsClick"
             >
               Очистить

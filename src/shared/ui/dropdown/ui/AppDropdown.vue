@@ -56,7 +56,7 @@ const triggerClasses = computed(() => {
 
 const contentClasses = computed(() => {
   if (props.align === 'center') {
-    return 'justify-center gap-3 text-center'
+    return 'justify-center gap-2 text-center'
   }
 
   return 'justify-between gap-3 text-left'
@@ -229,10 +229,10 @@ onBeforeUnmount(() => {
       @click="toggleMenu"
       @keydown="handleTriggerKeydown"
     >
-      <span class="flex w-full items-center" :class="contentClasses">
+      <span class="flex w-full items-center ml-3" :class="contentClasses">
         <span class="truncate">{{ selectedLabel }}</span>
         <svg
-          class="size-6 shrink-0 transition-transform"
+          class="size-8 shrink-0 transition-transform mt-1.5"
           :class="isOpen ? 'rotate-180' : ''"
           viewBox="0 0 20 20"
           fill="currentColor"

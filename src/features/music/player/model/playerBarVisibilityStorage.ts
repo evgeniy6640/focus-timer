@@ -1,3 +1,5 @@
+import { readJsonStorage, writeJsonStorage } from '@/shared/lib/browser/storage'
+
 const STORAGE_KEY = 'focus-productivity.player-bar-visible'
 
 interface PlayerBarVisibilitySnapshot {
@@ -15,17 +17,11 @@ function isPlayerBarVisibilitySnapshot(
 }
 
 export function readPlayerBarVisibility(): boolean {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return true
-
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    return isPlayerBarVisibilitySnapshot(parsed) ? parsed.isVisible : true
-  } catch {
-    return true
-  }
+  return readJsonStorage(STORAGE_KEY, isPlayerBarVisibilitySnapshot, {
+    isVisible: true,
+  }).isVisible
 }
 
 export function writePlayerBarVisibility(isVisible: boolean): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ isVisible }))
+  writeJsonStorage(STORAGE_KEY, { isVisible })
 }
