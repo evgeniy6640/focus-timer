@@ -4,6 +4,10 @@ import type { Track } from '@/entities/track/model/types'
 import { createAudioPlayerController } from '@/features/music/player/lib/createAudioPlayerController'
 import { usePlayerAutoplayStore } from '@/features/music/player/model/usePlayerAutoplayStore'
 
+type PlayNextOptions = {
+  wrap?: boolean
+}
+
 export const usePlayerStore = defineStore('player', () => {
   const playerAutoplayStore = usePlayerAutoplayStore()
   const currentTrack = ref<Track | null>(null)
@@ -45,8 +49,11 @@ export const usePlayerStore = defineStore('player', () => {
     const nextCurrentTrack =
       tracks.find((track) => track.id === currentTrackId.value) ?? null
 
-    if (nextCurrentTrack) {
-      currentTrack.value = nextCurrentTrack
+  audio.addEventListener('ended', async () => {
+    currentTimeSec.value = durationSec.value
+
+    if (playerAutoplayStore.isAutoplayEnabled && playlist.value.length > 0) {
+      await playNext({ wrap: true })
       return
     }
 
@@ -85,11 +92,26 @@ export const usePlayerStore = defineStore('player', () => {
     await playTrack(track)
   }
 
-  async function playNext() {
-    if (!hasNext.value) return
+  function getNextTrack(options: PlayNextOptions = {}) {
+    if (playlist.value.length === 0) return null
 
     const nextTrack = playlist.value[currentTrackIndex.value + 1]
+    if (nextTrack) return nextTrack
+
+    if (options.wrap) {
+      return playlist.value[0] ?? null
+    }
+
+    return null
+  }
+
+  async function playNext(options: PlayNextOptions = {}) {
+    const nextTrack = getNextTrack(options)
     if (!nextTrack) return
+
+    if (nextTrack.id === currentTrack.value?.id) {
+      seek(0)
+    }
 
     await playTrack(nextTrack)
   }
