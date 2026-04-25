@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { CircleHelp, TimerReset } from 'lucide-vue-next'
 import { useModalStore } from '@/shared/ui/modal/model/useModalStore'
 
 const modalStore = useModalStore()

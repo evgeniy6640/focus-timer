@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { Pause, Play } from 'lucide-vue-next'
+import { Play } from 'lucide-vue-next'
 import FocusScreenHeader from '@/widgets/focus/ui/FocusScreenHeader.vue'
 
 const props = defineProps<{
