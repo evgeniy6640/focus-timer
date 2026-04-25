@@ -109,7 +109,7 @@ defineExpose({
 
             <button
               type="button"
-              class="rounded-xl border p-2 cursor-pointer transition-colors"
+              class="rounded-xl border p-2 cursor-pointer transition-colors sm:block hidden"
               :class="
                 isVolumeVisible ? 'bg-white shadow-sm' : 'hover:bg-accent'
               "
