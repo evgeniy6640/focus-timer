@@ -48,7 +48,7 @@ const triggerClasses = computed(() => {
     'w-full border border-white/8 bg-grey-1 shadow-soft transition-colors focus:outline-0 focus:border-accent cursor-pointer'
 
   if (props.variant === 'pill') {
-    return `${baseClasses} rounded-[28px] px-4 py-4 sm:py-5 hover:bg-accent`
+    return `${baseClasses} rounded-[28px] pl-6 pr-2 py-4 sm:py-5 hover:bg-accent`
   }
 
   return `${baseClasses} rounded-[15px] px-3 py-2 hover:bg-accent`
@@ -229,10 +229,10 @@ onBeforeUnmount(() => {
       @click="toggleMenu"
       @keydown="handleTriggerKeydown"
     >
-      <span class="flex w-full items-center ml-4" :class="contentClasses">
+      <span class="flex w-full items-center ml-1" :class="contentClasses">
         <span class="truncate sm:mb-0 -mb-1">{{ selectedLabel }}</span>
         <svg
-          class="size-8 shrink-0 transition-transform mt-1.5 mr-3"
+          class="size-8 shrink-0 transition-transform mt-1.5 mr-1"
           :class="isOpen ? 'rotate-180' : ''"
           viewBox="0 0 20 20"
           fill="currentColor"
