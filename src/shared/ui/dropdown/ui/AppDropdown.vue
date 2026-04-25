@@ -232,7 +232,7 @@ onBeforeUnmount(() => {
       <span class="flex w-full items-center ml-3" :class="contentClasses">
         <span class="truncate">{{ selectedLabel }}</span>
         <svg
-          class="size-8 shrink-0 transition-transform mt-1.5"
+          class="size-8 shrink-0 transition-transform mt-1.5 mr-3"
           :class="isOpen ? 'rotate-180' : ''"
           viewBox="0 0 20 20"
           fill="currentColor"
