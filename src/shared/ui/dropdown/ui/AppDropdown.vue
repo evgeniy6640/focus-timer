@@ -230,7 +230,7 @@ onBeforeUnmount(() => {
       @keydown="handleTriggerKeydown"
     >
       <span class="flex w-full items-center ml-3" :class="contentClasses">
-        <span class="truncate">{{ selectedLabel }}</span>
+        <span class="truncate sm:mb-0 -mb-1">{{ selectedLabel }}</span>
         <svg
           class="size-8 shrink-0 transition-transform mt-1.5 mr-3"
           :class="isOpen ? 'rotate-180' : ''"
