@@ -45,7 +45,7 @@ const emit = defineEmits<{
           {{ track.artist }}
         </p>
 
-        <p class="mt-1 text-sm text-white/60">
+        <p class="mt-1 text-sm">
           {{ formatTrackDuration(track.durationSec) }}
         </p>
       </div>
