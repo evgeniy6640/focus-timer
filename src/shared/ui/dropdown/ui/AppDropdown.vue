@@ -229,7 +229,7 @@ onBeforeUnmount(() => {
       @click="toggleMenu"
       @keydown="handleTriggerKeydown"
     >
-      <span class="flex w-full items-center ml-3" :class="contentClasses">
+      <span class="flex w-full items-center ml-4" :class="contentClasses">
         <span class="truncate sm:mb-0 -mb-1">{{ selectedLabel }}</span>
         <svg
           class="size-8 shrink-0 transition-transform mt-1.5 mr-3"
