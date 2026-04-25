@@ -1,3 +1,8 @@
+import {
+  readStringStorage,
+  writeStorageItem,
+} from '@/shared/lib/browser/storage'
+
 export type AppTheme = 'dark' | 'light'
 
 const STORAGE_KEY = 'focus-productivity.app-theme'
@@ -7,10 +12,9 @@ function isAppTheme(value: unknown): value is AppTheme {
 }
 
 export function readAppTheme(): AppTheme {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  return isAppTheme(raw) ? raw : 'dark'
+  return readStringStorage(STORAGE_KEY, isAppTheme, 'dark')
 }
 
 export function writeAppTheme(theme: AppTheme): void {
-  localStorage.setItem(STORAGE_KEY, theme)
+  writeStorageItem(STORAGE_KEY, theme)
 }

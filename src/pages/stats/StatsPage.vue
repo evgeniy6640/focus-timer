@@ -1,34 +1,21 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { sessionRepository } from '@/entities/session/api'
+import { storeToRefs } from 'pinia'
 import { groupSessionsByTask } from '@/entities/session/lib/groupSessionsByTask'
 import { filterSessionsByPeriod } from '@/entities/session/lib/filterSessionsByPeriod'
-import type { FocusSession } from '@/entities/session/model/types'
+import { useCompletedSessionsStore } from '@/entities/session/model/useCompletedSessionsStore'
 import SessionListItem from '@/entities/session/ui/SessionListItem.vue'
 import TaskStatsListItem from '@/entities/session/ui/TaskStatsListItem.vue'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 import type { StatsPeriod, StatsViewMode } from './model/types'
 import StatsFilters from '@/widgets/stats/ui/StatsFilters.vue'
 
-const sessions = ref<FocusSession[]>([])
-const isLoading = ref(false)
-const errorMessage = ref('')
-
 const viewMode = ref<StatsViewMode>('tasks')
 const period = ref<StatsPeriod>('day')
-
-async function loadSessions() {
-  isLoading.value = true
-  errorMessage.value = ''
-
-  try {
-    sessions.value = await sessionRepository.listCompleted()
-  } catch {
-    errorMessage.value = 'Не удалось загрузить статистику'
-  } finally {
-    isLoading.value = false
-  }
-}
+const completedSessionsStore = useCompletedSessionsStore()
+const { sessions, isLoading, errorMessage } = storeToRefs(
+  completedSessionsStore,
+)
 
 const filteredSessions = computed(() => {
   return filterSessionsByPeriod(sessions.value, period.value)
@@ -54,7 +41,7 @@ const listTitle = computed(() => {
 })
 
 onMounted(() => {
-  loadSessions()
+  void completedSessionsStore.loadSessions()
 })
 </script>
 

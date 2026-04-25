@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import type { FocusSession } from '@/entities/session/model/types'
+import { getSessionModeLabel } from '@/entities/session/lib/getSessionModeLabel'
 import { formatDateTime } from '@/shared/lib/time/formatDateTime'
 import { formatDuration } from '@/shared/lib/time/formatDuration'
 
 defineProps<{
   session: FocusSession
 }>()
-
-function getModeLabel(mode: FocusSession['mode']): string {
-  return mode === 'timer' ? 'Таймер' : 'Секундомер'
-}
 </script>
 
 <template>
@@ -21,7 +18,7 @@ function getModeLabel(mode: FocusSession['mode']): string {
         </h3>
 
         <p class="mt-1 text-md text-white/60">
-          {{ getModeLabel(session.mode) }}
+          {{ getSessionModeLabel(session.mode) }}
         </p>
 
         <p class="mt-1 text-md text-white/60">

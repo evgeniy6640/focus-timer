@@ -1,4 +1,9 @@
 import type { ActiveSession } from '@/entities/session/model/types'
+import {
+  readJsonStorage,
+  removeStorageItem,
+  writeJsonStorage,
+} from '@/shared/lib/browser/storage'
 
 const STORAGE_KEY = 'focus-productivity.active-session'
 
@@ -21,21 +26,18 @@ function isActiveSession(value: unknown): value is ActiveSession {
 }
 
 export function readActiveSession(): ActiveSession | null {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return null
-
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    return isActiveSession(parsed) ? parsed : null
-  } catch {
-    return null
-  }
+  return readJsonStorage<ActiveSession | null>(
+    STORAGE_KEY,
+    (value): value is ActiveSession | null =>
+      value === null || isActiveSession(value),
+    null,
+  )
 }
 
 export function writeActiveSession(session: ActiveSession): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(session))
+  writeJsonStorage(STORAGE_KEY, session)
 }
 
 export function clearActiveSession(): void {
-  localStorage.removeItem(STORAGE_KEY)
+  removeStorageItem(STORAGE_KEY)
 }
