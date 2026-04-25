@@ -1,5 +1,6 @@
 import type { FocusSession } from '@/entities/session/model/types'
 import type { SessionRepository } from './sessionRepository'
+import { readJsonStorage, writeJsonStorage } from '@/shared/lib/browser/storage'
 
 const STORAGE_KEY = 'focus-productivity.completed-sessions'
 
@@ -21,21 +22,16 @@ function isFocusSession(value: unknown): value is FocusSession {
 }
 
 function readAll(): FocusSession[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (!raw) return []
-
-  try {
-    const parsed: unknown = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-
-    return parsed.filter(isFocusSession)
-  } catch {
-    return []
-  }
+  return readJsonStorage(
+    STORAGE_KEY,
+    (value): value is FocusSession[] =>
+      Array.isArray(value) && value.every(isFocusSession),
+    [],
+  )
 }
 
 function writeAll(sessions: FocusSession[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions))
+  writeJsonStorage(STORAGE_KEY, sessions)
 }
 
 export const localSessionRepository: SessionRepository = {
