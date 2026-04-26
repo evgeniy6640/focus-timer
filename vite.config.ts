@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import { existsSync } from 'node:fs'
 import path from 'path'
 
 function normalizeBase(basePath: string): string {
@@ -15,12 +16,17 @@ function normalizeBase(basePath: string): string {
 }
 
 function resolveGitHubPagesBase(): string {
+  const hasCustomDomain = existsSync(path.resolve(__dirname, 'public', 'CNAME'))
   const explicitBasePath = process.env.PAGES_BASE_PATH?.trim()
-  if (explicitBasePath) {
+  if (explicitBasePath && !hasCustomDomain) {
     return normalizeBase(explicitBasePath)
   }
 
   if (process.env.GITHUB_ACTIONS !== 'true') {
+    return '/'
+  }
+
+  if (hasCustomDomain) {
     return '/'
   }
 
