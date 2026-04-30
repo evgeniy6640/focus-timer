@@ -4,7 +4,7 @@
 
 ## Live Demo
 
-https://evgeniy6640.github.io/focus-timer/
+https://focus-timer.ru/
 
 ## Обзор
 
